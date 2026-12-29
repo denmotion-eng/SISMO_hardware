@@ -1,4 +1,4 @@
-# Node board: main parts (Phase 2, draft 0.2, 2026-12-29)
+# Node board: main parts (Phase 2, draft 0.3, 2026-12-29)
 
 Rule: where there is a choice, take the package that is easier to solder and rework by hand.
 Sources: [D] datasheet, [W] web or distributor listing, [K] footprint seen in the KiCad 10.0.9
@@ -6,9 +6,9 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 
 | Function | Part | Package | Hand soldering | Footprint | To verify |
 |---|---|---|---|---|---|
-| MCU and radio | u-blox NORA-B106 | 10.4 x 14.3 mm LGA [D] | No, PCBWay | To create | PCBWay confirmation |
+| MCU and radio | u-blox NORA-B106 | 10.4 x 14.3 mm LGA [D] | No, PCBWay | Created, see hardware/ | PCBWay confirmation |
 | Accelerometer | ADXL313WACPZ-RL7 | LFCSP-32, 5 x 5 mm, 3.6 mm pad [D] | No, PCBWay | LFCSP-32 EP3.6 [K] | - |
-| Flash | **Open:** W25Q512JVEIQ, 64 MB (proposed) or MX25L25645GM2I-08G, 32 MB | WSON-8, 8 x 6 mm, or SOP-8, 200 mil [W] | PCBWay, or easy | WSON-8 8x6 [K], or SOIC-8 to select | Datasheets not read |
+| Flash, 64 MB | W25Q512JVEIQ (**decided**) | WSON-8, 8 x 6 mm | No, PCBWay | Created: centre pad 4.65 x 5.20 mm [D]; the KiCad one (3.4 x 4.3) is for the 32 MB chip | Centre pad size in the newer Rev. G datasheet |
 | Temperature | TMP1075DGKR | VSSOP-8, 0.65 mm pitch | Fine tip | VSSOP-8 3x3 [K] | - |
 | Humidity, optional | SHT40 | DFN-4, 1.5 mm | No; left unfitted | SHT4x [K] | - |
 | 3.0 V regulator | TPS7A2030PDBVR [D] | SOT-23-5, 0.95 mm pitch | Easy | SOT-23-5 [K] | Stock |
@@ -48,3 +48,6 @@ SOIC-8 was found. Recording times: 4.88 blocks/s, 4 blocks reserved, whole chip 
 
 Bus: standard SPI (one data line each way), Denis 2026-12-29. Same nRF5340 QSPI pins; IO2 and IO3 are
 pulled up to 3.0 V instead of routed, which frees P0.15 and P0.16.
+
+W25Q512JV figures [D, Rev. B]: page program 0.7 ms typical, 3.5 ms maximum; 4 KB erase 50 / 400 ms;
+64 KB erase 150 / 2000 ms; 25 mA maximum while writing; 20 uA maximum in power-down.
