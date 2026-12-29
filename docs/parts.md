@@ -1,4 +1,4 @@
-# Node board: main parts (Phase 2, draft 0.1, 2026-12-29)
+# Node board: main parts (Phase 2, draft 0.2, 2026-12-29)
 
 Rule: where there is a choice, take the package that is easier to solder and rework by hand.
 Sources: [D] datasheet, [W] web or distributor listing, [K] footprint seen in the KiCad 10.0.9
@@ -8,7 +8,7 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 |---|---|---|---|---|---|
 | MCU and radio | u-blox NORA-B106 | 10.4 x 14.3 mm LGA [D] | No, PCBWay | To create | PCBWay confirmation |
 | Accelerometer | ADXL313WACPZ-RL7 | LFCSP-32, 5 x 5 mm, 3.6 mm pad [D] | No, PCBWay | LFCSP-32 EP3.6 [K] | - |
-| Flash, 64 MB | W25Q512JVFIQ | SOIC-16 wide, 1.27 mm pitch [W] | Easy | SOIC-16W [K] | Datasheet not read; pinout differs from the 8-pin type |
+| Flash | **Open:** W25Q512JVEIQ, 64 MB (proposed) or MX25L25645GM2I-08G, 32 MB | WSON-8, 8 x 6 mm, or SOP-8, 200 mil [W] | PCBWay, or easy | WSON-8 8x6 [K], or SOIC-8 to select | Datasheets not read |
 | Temperature | TMP1075DGKR | VSSOP-8, 0.65 mm pitch | Fine tip | VSSOP-8 3x3 [K] | - |
 | Humidity, optional | SHT40 | DFN-4, 1.5 mm | No; left unfitted | SHT4x [K] | - |
 | 3.0 V regulator | TPS7A2030PDBVR [D] | SOT-23-5, 0.95 mm pitch | Easy | SOT-23-5 [K] | Stock |
@@ -20,7 +20,7 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 | Power selector JP1 | 1x3 pin header and shunt | Through-hole, 2.54 mm | Easy | PinHeader 1x03 [K] | - |
 | Charger cable | JST GH, 4-pin, locking | 1.25 mm pitch, SMD | Fine tip | SM04B-GHS-TB [K] | - |
 | Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | - |
-| Resistors, capacitors | - | 0603; 0805 for larger capacitors | Easy | Standard | - |
+| Resistors, capacitors | - | 0402 where possible (Denis); larger where value or voltage needs it | Fine tip | Standard | - |
 
 ## Notes
 
@@ -32,3 +32,19 @@ library, [V] still to verify. Stock and prices change; check again before orderi
   charger still draws a few uA from the battery.
 - The USB-C and the switch sit side by side on one board edge, away from the antenna edge.
   A plug seals both. Neither part is waterproof itself, so they are exposed while it is open.
+- 0402 exceptions: regulator input and 5 V capacitors (0603 or larger, since small ceramics lose
+  capacitance under voltage), 10 uF parts, the ADXL313 tantalum, the fuse.
+
+## Flash choice
+
+W25Q512JV is listed only in SOIC-16, WSON-8 and TFBGA-24, not SOIC-8 [W]. No 512 Mbit, 3 V part in
+SOIC-8 was found. Recording times: 4.88 blocks/s, 4 blocks reserved, whole chip used for the log.
+
+| Option | Body area | Recording | 20 min drives before download |
+|---|---|---|---|
+| W25Q512JV, SOIC-16 | about 106 mm2 | 56 min | 2 |
+| W25Q512JV, WSON-8 8 x 6 | 48 mm2 | 56 min | 2 |
+| MX25L25645G, SOP-8 200 mil | about 42 mm2 | 28 min | 1 |
+
+Bus: standard SPI (one data line each way), Denis 2026-12-29. Same nRF5340 QSPI pins; IO2 and IO3 are
+pulled up to 3.0 V instead of routed, which frees P0.15 and P0.16.

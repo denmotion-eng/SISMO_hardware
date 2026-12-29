@@ -1,6 +1,6 @@
 # SISMO sensor node: hardware requirements (Phase 1 draft)
 
-Status: draft 0.5, 2026-12-29. Not approved. Nothing is designed yet.
+Status: draft 0.6, 2026-12-29. Not approved. Nothing is designed yet.
 
 Board: the battery-powered wheel sensor node (SISMO_node firmware, nRF5340), 4 per car.
 The receiver (Seeed XIAO nRF52840) needs no PCB, only an enclosure, later.
@@ -41,7 +41,7 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 | MCU and radio | u-blox NORA-B106 module, 1.10 mm pad pitch, 0.60 mm pads [D] | nRF5340, PCB antenna, 48 GPIO, 10.4 x 14.3 mm, stocked at DigiKey [W]; -40 to 105 C, 32 MHz crystal and all DC-DC parts inside [D] | Proposed |
 | MCU, alternate | Raytac MDBT53-P1M | 9.3 x 14.3 mm, 48 GPIO, PCB antenna [W]; DC-DC converter pins brought out, so more external parts [D] | Fallback |
 | Accelerometer | ADXL313 | Driver written and tested [S] | Fixed |
-| Flash | W25Q512JV, 2.7 to 3.6 V, -40 to 85 C, SOIC-16 or WSON-8 [W] | Retained in the spec | Fixed; SOIC-16 proposed |
+| Flash | W25Q512JV, 2.7 to 3.6 V, -40 to 85 C, SOIC-16 or WSON-8 [W] | Retained in the spec | Package or part open, see [parts.md](parts.md) |
 | 32.768 kHz crystal | Epson FC-135, 9 pF | Both modules need an external one for low-power timing [D] | Proposed |
 | Charger | Adafruit 4755 board, 38.1 x 33.0 mm, 4 holes on 33.0 x 27.9 mm [D] | Runs the node while charging; one is on the bench already [F] | **Decided** |
 | Regulator | TI TPS7A2030PDBVR, 3.0 V, SOT-23-5 | 300 mA; input up to 6.0 V, so it takes USB 5 V directly; 145 mV maximum dropout at 300 mA; 6.5 uA idle, 0.2 uA maximum off [D] | **Decided** |
@@ -136,7 +136,8 @@ means a small overlay change; pins may still move for easier routing.
 | ADXL313 CS / MOSI / MISO / SCK (SPIM4) | P1.12 / P1.13 / P1.14 / P1.15 |
 | ADXL313 INT1 | P1.04 |
 | I2C SDA / SCL (TWIM1; TMP1075, SHT40) | P1.02 / P1.03 |
-| Flash, QSPI (dedicated pins) | P0.13 to P0.18 |
+| Flash, single SPI on the QSPI peripheral: IO0 / IO1 / SCK / CS | P0.13 / P0.14 / P0.17 / P0.18 |
+| Freed (flash IO2, IO3 pulled up, not routed) | P0.15 / P0.16 |
 | Console UART | P0.19 to P0.22 |
 | 32.768 kHz crystal | P0.00 / P0.01 |
 | USB D+ / D- / VBUS, SWDIO / SWDCLK / RESET | dedicated |
@@ -153,7 +154,9 @@ means a small overlay change; pins may still move for easier routing.
 | D4 | Charger: Adafruit 4755 board | Denis | Decided 2026-12-29 |
 | D5 | 3.0 V rail, TPS7A2030PDBVR in SOT-23 | Denis | Decided 2026-12-29 |
 | D6 | On/off: slide switch beside the USB-C, behind the same sealed plug | Denis | Decided 2026-12-29 |
-| D10 | Prefer packages that are easy to solder by hand; parts in [parts.md](parts.md) | Denis; list by Claude | Rule decided; list proposed |
+| D10 | Easy-to-solder packages; 0402 resistors and capacitors where possible | Denis | Decided 2026-12-29 |
+| D11 | Flash: standard SPI, not quad | Denis | Decided 2026-12-29 |
+| D12 | Flash chip: W25Q512JV in WSON-8, or a 32 MB part in SOIC-8 | Denis | Open |
 | D7 | One USB-C, on the node board, wired as in section 5, with power selector JP1 | Denis | Decided 2026-12-29 |
 | D8 | KiCad 10 | Claude proposes | Proposed |
 | D9 | Enclosure: IP67 target, screwed lid, printed TPU gasket | Denis | Decided 2026-12-29 |
