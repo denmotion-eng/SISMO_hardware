@@ -15,8 +15,10 @@ Last update: 2026-12-29
 - [ ] Open the 2022 (Rev. G) W25Q512JV datasheet, section 9.1: D2 should be 4.65 mm, E2 5.20 mm
       <https://www.mouser.com/datasheet/2/949/Winbond_W25Q512JV_Datasheet-3240039.pdf>
 - [x] Review the power sheet (v0.2 approved 2026-12-29)
-- [ ] Review the redrawn power sheet, same circuit: [power_v0.3.pdf](schematic/power_v0.3.pdf)
-- [ ] Review the processor sheet: [processor_v0.3.pdf](schematic/processor_v0.3.pdf)
+- [x] Review the redrawn power sheet (v0.3 approved 2026-12-29)
+- [x] Review the processor sheet (v0.3 approved 2026-12-29)
+- [ ] Review the flash sheet: [flash_v0.1.pdf](schematic/flash_v0.1.pdf)
+- [ ] Review the sensors sheet: [sensors_v0.1.pdf](schematic/sensors_v0.1.pdf)
 - [ ] Spot-check about ten NORA-B106 pins against the u-blox datasheet, Table 6
 
 ## Before the enclosure draft (Phase 4)

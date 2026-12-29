@@ -65,7 +65,7 @@ class Sheet:
         return f'(uuid "{uuid.uuid5(NS, f"{self.key}/{self.n}")}")'
 
     def add(self, libid, ref, value, x, y, rot=0, mirror=False, fp="", fields=None,
-            rpos=None, vpos=None, unit=1, hide_value=False):
+            rpos=None, vpos=None, unit=1, hide_value=False, dnp=False):
         """Place a symbol and return {pin number: (x, y)}. rpos and vpos: (dx, dy, justify)."""
         if libid not in self.libs:
             self.libs[libid] = lib_symbol(*libid.split(":"))
@@ -85,7 +85,7 @@ class Sheet:
         ds = next((p[2] for p in sub(s, "property") if p[1] == '"Datasheet"'), '""').strip('"')
         out = [f'(symbol (lib_id "{libid}") (at {x} {y + self.oy:.2f} {rot})', "(mirror y)" if mirror else "",
                f'(unit {unit}) (exclude_from_sim no) (in_bom {"no" if hidden_ref else "yes"}) '
-               f'(on_board yes) (dnp no) {self.uid()}',
+               f'(on_board yes) (dnp {"yes" if dnp else "no"}) {self.uid()}',
                prop("Reference", ref, rpos, hidden_ref), prop("Value", value, vpos, hide_value),
                prop("Footprint", fp, (0, 0, "center"), True), prop("Datasheet", ds, (0, 0, "center"), True)]
         out += [prop(k, v, (0, 0, "center"), True) for k, v in (fields or {}).items()]

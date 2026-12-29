@@ -7,14 +7,19 @@ EFF = "(effects (font (size 1.27 1.27))"
 B, I, O = "bidirectional", "input", "output"
 # key, title, page, x, y, w, h, left pins, right pins: (name, type, row)
 SHEETS = [
-    ("power", "Power", 2, 35.56, 50.8, 45.72, 35.56, [],
+    ("power", "Power", 2, 25.4, 50.8, 45.72, 35.56, [],
      [("USB_DP", B, 0), ("USB_DM", B, 1), ("VBAT_SENSE", O, 2)]),
-    ("mcu", "Processor", 3, 116.84, 50.8, 50.8, 101.6,
+    ("mcu", "Processor", 3, 104.14, 50.8, 50.8, 106.68,
      [("USB_DP", B, 0), ("USB_DM", B, 1), ("VBAT_SENSE", I, 2)],
      [("FLASH_CS", O, 0), ("FLASH_SCK", O, 1), ("FLASH_MOSI", O, 2), ("FLASH_MISO", I, 3),
-      ("ACC_CS", O, 5), ("ACC_SCK", O, 6), ("ACC_MOSI", O, 7), ("ACC_MISO", I, 8), ("ACC_INT1", I, 9),
-      ("I2C_SCL", O, 10), ("I2C_SDA", B, 11),
-      ("SWDIO", B, 13), ("SWDCLK", I, 14), ("SWO", O, 15), ("RESET_N", I, 16), ("UART_TX", O, 17), ("UART_RX", I, 18)]),
+      ("ACC_CS", O, 6), ("ACC_SCK", O, 7), ("ACC_MOSI", O, 8), ("ACC_MISO", I, 9), ("ACC_INT1", I, 10),
+      ("I2C_SCL", O, 11), ("I2C_SDA", B, 12),
+      ("SWDIO", B, 14), ("SWDCLK", I, 15), ("SWO", O, 16), ("RESET_N", I, 17), ("UART_TX", O, 18), ("UART_RX", I, 19)]),
+    ("flash", "Flash", 4, 200.66, 50.8, 45.72, 25.4,
+     [("FLASH_CS", I, 0), ("FLASH_SCK", I, 1), ("FLASH_MOSI", I, 2), ("FLASH_MISO", O, 3)], []),
+    ("sensors", "Sensors", 5, 200.66, 81.28, 45.72, 40.64,
+     [("ACC_CS", I, 0), ("ACC_SCK", I, 1), ("ACC_MOSI", I, 2), ("ACC_MISO", O, 3), ("ACC_INT1", O, 4),
+      ("I2C_SCL", I, 5), ("I2C_SDA", B, 6)], []),
 ]
 out, ends = [], {}
 
@@ -44,6 +49,6 @@ for n, pts in ends.items():
 with open("hardware/sismo_node/sismo_node.kicad_sch", "w") as f:
     f.write(f'''(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT}") (paper "A4")
-(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.3") (comment 1 "Overview; flash, sensors and debug sheets to come"))
+(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.4") (comment 1 "Overview; debug sheet to come"))
 (lib_symbols)
 ''' + "\n".join(out) + '\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n')

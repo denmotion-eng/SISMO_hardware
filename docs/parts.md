@@ -21,6 +21,8 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 | Charger cable | JST GH, 4-pin, locking | 1.25 mm pitch, SMD | Fine tip | SM04B-GHS-TB [K] | - |
 | Power sheet passives | See the schematic | 3.3 ohm 0603, 22 uF 16 V 1206, 4.7 uF 16 V 0805, 1 uF 25 V 0603, rest 0402 | Easy | Standard | Exact part numbers |
 | Processor sheet passives | See the schematic | 0402, except 4.7 uF 10 V 0603 | Easy | Standard | Exact part numbers. SPI damping 33 ohm, I2C pull-ups 4.7 k |
+| Flash and sensor sheet passives | See the schematic | 0402, except 1 uF 0603 and the tantalum | Easy | Standard | Exact part numbers |
+| ADXL313 supply capacitor C10 | 10 uF 10 V tantalum | 3216-18 (case A) | Easy, polarized | CP_EIA-3216-18 [K] | Exact part |
 | Reset and user buttons | C&K KMR221GLFS | SMD, 4 pads | Easy | SW_Push KMR2 [K] | Stock |
 | LEDs: status, recording, Bluetooth | Yellow-green, red, yellow; about 0.5 mA with 2.4 k | 0603 | Easy | LED_0603 [K] | Exact parts: 2.1 V maximum at low current, bright enough at 0.5 mA |
 | Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | - |

@@ -14,7 +14,7 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 | Need | Value | Source |
 |---|---|---|
 | Acceleration | ADXL313, 3 axes, 3200 Hz, SPI mode 3 at 4 MHz, INT1 to a GPIO | [S] |
-| Recording | W25Q512JV, 64 MB, QSPI, 4-byte addressing | [S] |
+| Recording | W25Q512JV, 64 MB, standard SPI, 4-byte addressing | [S] |
 | Radio | Bluetooth LE 2M to the receiver | [S] |
 | USB | USB-C, nRF5340 native USB: charging and log download | [S] |
 | Case temperature | TMP1075DGKR, I2C 0x48, 4.7 k pull-ups, on the regulated rail | [S] |

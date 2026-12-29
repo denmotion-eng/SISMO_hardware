@@ -1,7 +1,7 @@
 # KiCad project
 
-Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The power and processor sheets are drawn;
-flash, sensors and debug sheets follow. The `tools/draw_*.py` scripts made the first versions: once a
+Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The power, processor, flash and
+sensor sheets are drawn; the debug sheet follows. The `tools/draw_*.py` scripts made the first versions: once a
 sheet has been edited in KiCad, do not run its script again.
 
 `sismo.kicad_sym` and `sismo.pretty` hold our own parts. They are generated: edit
