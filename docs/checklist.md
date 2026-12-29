@@ -1,0 +1,52 @@
+# Denis's checklist
+
+Things only you can do or decide. Claude adds items as the design moves on.
+To tick one: edit this file on GitHub and change `[ ]` to `[x]`, or just tell Claude.
+
+Last update: 2026-12-29
+
+## Now, while the schematic is drawn
+
+- [ ] Install KiCad 10 and open `hardware/sismo_node/sismo_node.kicad_pro`
+- [ ] Ask PCBWay to confirm they can solder the NORA-B106: 10.4 x 14.3 mm LGA, 82 pads of 0.60 mm
+      at 1.10 mm pitch, one reflow only, no-clean paste, no washing, ENIG finish, X-ray check
+- [ ] Check the ADXL313 table in [pin_tables.md](pin_tables.md) against its datasheet, Table 5
+- [ ] Check the W25Q512JVEIQ table against its datasheet, section 3.2
+- [ ] Open the 2022 (Rev. G) W25Q512JV datasheet, section 9.1: D2 should be 4.65 mm, E2 5.20 mm
+      <https://www.mouser.com/datasheet/2/949/Winbond_W25Q512JV_Datasheet-3240039.pdf>
+- [ ] Spot-check about ten NORA-B106 pins against the u-blox datasheet, Table 6
+
+## Before the enclosure draft (Phase 4)
+
+- [ ] Choose the exact spot on the car body, away from direct wheel spray and hot parts
+- [ ] Check with a magnet that the spot is steel
+- [ ] Send a photo and the free space there (length x width x height)
+- [ ] Check there is something nearby to pass a tie wrap around
+- [ ] Choose the magnets: type, size, how many
+- [ ] Measure the real battery, with its cable, and the Adafruit board with its connectors
+
+## To buy or test before assembly
+
+- [ ] Battery EEMB 653042: check the plug polarity with a multimeter before connecting it.
+      Reversed polarity destroys the charger board
+- [ ] 10 k thermistor (103AT-2 type), to block charging when the cell is too cold or too hot
+- [ ] Adafruit 4755: cut the 1.0A jumper and bridge 0.5A
+- [ ] Adafruit 4755: cut the THERM jumper once the thermistor is ready to fit
+- [ ] Slide switch OS102011MA1QN1: try one at -15 C (its sources disagree, -30 C or -10 C)
+- [ ] Waterproof vent membrane, and silicone O-ring cord as a backup for the TPU gasket
+
+## Before ordering the board (Phase 6)
+
+- [ ] PCBWay has confirmed the NORA-B106
+- [ ] All pin tables checked
+- [ ] Schematic PDFs reviewed and approved
+- [ ] Layout and 3D view reviewed and approved
+- [ ] Stock checked for the NORA-B106, ADXL313 and W25Q512JVEIQ
+- [ ] Quantity decided (PCBWay assembly minimum: 5 boards; the car needs 4 nodes)
+
+## Before driving with it
+
+- [ ] Empty case passes 30 minutes under 1 m of water, with a paper towel inside
+- [ ] JP1 soldered in position 1-2
+- [ ] Bluetooth range checked with the node mounted on the car
+- [ ] Magnets and tie wrap both fitted
