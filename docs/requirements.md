@@ -1,6 +1,6 @@
 # SISMO sensor node: hardware requirements (Phase 1 draft)
 
-Status: draft 0.3, 2026-12-29. Not approved. Nothing is designed yet.
+Status: draft 0.4, 2026-12-29. Not approved. Nothing is designed yet.
 
 Board: the battery-powered wheel sensor node (SISMO_node firmware, nRF5340), 4 per car.
 The receiver (Seeed XIAO nRF52840) needs no PCB, only an enclosure, later.
@@ -22,7 +22,7 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 | Battery | EEMB 653042, 820 mAh, 30.5 x 44 x 6.8 mm (the spec said 200 to 500 mAh) | Denis; [W] |
 | Charging | Adafruit 4755 board (BQ24074), 0.5 A setting = about 445 mA = 0.54 C; blocked below 0 C by a thermistor | Denis; [S], [D] |
 | Temperature | Works down to -15 C; charged indoors only | [S] |
-| Sealing | Dust-tight and splash-proof (the spec asked for IP67); capped or sealed USB-C | Denis |
+| Sealing | IP67 case, with an IP67 USB-C connector or plug | Denis; [S] |
 | Mounting | On the car body, held by magnets, with tie-wrap holes in the base | Denis |
 | Opening | Lid held by screws, printed TPU gasket (Bambu Lab P1S) | Denis |
 | Inside | Everything rigid; a moving battery adds its own vibration | [S] |
@@ -44,7 +44,7 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 | Flash | W25Q512JV, 2.7 to 3.6 V, -40 to 85 C, SOIC-16 or WSON-8 [W] | Retained in the spec | Fixed; package open |
 | 32.768 kHz crystal | To choose | Both modules need an external one for low-power timing [D] | Open |
 | Charger | Adafruit 4755 board, 38.1 x 33.0 mm, 4 holes on 33.0 x 27.9 mm [D] | Runs the node while charging; one is on the bench already [F] | **Decided** |
-| Regulator | 3.0 V low-dropout, part to choose | See R1 | Voltage proposed |
+| Regulator | TI TPS7A2030PDBVR, 3.0 V, SOT-23-5 | 300 mA; input up to 6.0 V, so it takes USB 5 V directly; 145 mV maximum dropout at 300 mA; 6.5 uA idle, 0.2 uA maximum off [D] | Proposed |
 | Temperature | TMP1075DGKR | Tested on the DK [S] | Fixed |
 
 ## 4. Risks found so far
@@ -70,7 +70,10 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 - **R13, magnets.** They hold only on steel; check the chosen spot with a magnet first. The base must
   sit flat and not rock, or it adds its own vibration. The tie wrap is the backup if a magnet lets go.
 - **R14, sealing.** Magnet pockets, tie-wrap holes and lid screws all stay outside the gasket line.
-  Splash-proof is less than the spec's IP67: no pressure washing or immersion.
+  A 3D-printed case is not certified: walls can be porous and a printed gasket may leak along its
+  layers. Test each empty case under 1 m of water for 30 minutes. Design the groove so a
+  standard silicone O-ring cord also fits. IP67 does not cover pressure washing.
+- **R15, pressure.** A sealed case breathes in water as it cools. Plan a waterproof vent membrane.
 - **R5, flash untested.** Firmware has run only on the DK's 8 MB flash. Test a W25Q512JV
   before ordering boards.
 - **R6, sensor coupling.** The ADXL313 sits next to a mounting screw, away from the USB-C
@@ -84,32 +87,44 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 - **R12, assembly.** PCBWay states BGA down to 0.3 mm pitch with X-ray, 5 boards minimum, and accepts
   parts we supply. Ask them to confirm the NORA-B106, X-ray it, and handle it as MSL 3. Finish: ENIG.
 
-## 5. USB-C and power wiring (proposed)
+## 5. USB-C and power wiring (approved 2026-12-29)
 
 One USB-C connector, on the node board. Four wires join the node board to the 4755.
 
 ```
  USB-C on node board
    D+ / D-    -> ESD protection -> nRF5340 USB pins (never leave the board)
-   CC1, CC2   -> 5.1 k each to GND (tells the charger or PC to supply 5 V)
-   VBUS (5 V) -> protection -+-> nRF5340 VBUS pin (USB detection and supply)
+   CC1, CC2   -> 5.1 k each to GND
+   VBUS (5 V) -> protection -+-> nRF5340 VBUS pin
                              +-> wire 1 -> 4755 VBUS pad
+                             +-> JP1 pin 3
    GND        ----------------> wire 2 -> 4755 GND
 
  EEMB battery -> 4755 battery connector; thermistor -> 4755 THERM and GND
 
- 4755 OUT -> wire 3 -> node board power switch -> 3.0 V regulator -> all node parts
- 4755 GND -> wire 4 -> node board GND
+ 4755 OUT -> wire 3 -> JP1 pin 1        4755 GND -> wire 4 -> node board GND
+
+ JP1 pin 2 -> 3.0 V regulator -> all node parts
+              (slide switch on the regulator's enable pin)
 ```
 
-- USB plugged in: the 4755 powers the node and charges the battery, with the switch on or off.
-- USB unplugged: the 4755 passes the battery to OUT.
-- Wires 1 and 2 carry up to about 0.5 A. Use a locking connector on the node board and solder the
-  4755 end, because of vibration.
+**JP1, 3-pin power selector:**
+
+| Shunt | Node powered by | Use |
+|---|---|---|
+| 1-2 | 4755 (battery, or USB through the charger) | Normal, in the car |
+| 2-3 | USB 5 V directly | Development: no battery or 4755 needed; stops when USB is unplugged |
+| None | Nothing | Point to insert a current meter (RD-7 measurement) |
+
+- Three pins and one shunt, so USB 5 V can never be joined to the 4755 output. Never bridge all three.
+- In the car a shunt can shake loose: solder a wire link across 1-2 on the nodes that go on the road.
+- Switch on the enable pin: it carries almost no current, and the battery still charges when off.
+- Wires 1 and 2 carry up to about 0.5 A. Locking connector on the node board, soldered at the 4755.
 - To stay within a 500 mA USB port, the 4755's EN1/EN2 jumpers can set a 500 mA input limit [D].
 - PGOOD and CHG are pulled towards OUT (up to 4.4 V) through their LEDs [D]; do not wire them
   directly to a 3.0 V nRF5340 pin.
-- To check: nRF5340 with USB 5 V present while its own supply is switched off.
+- USB 5 V present with the node switched off: a Nordic forum answer says this does not damage the
+  nRF5340 [W]. Confirm in the product specification.
 
 ## 6. Pin map
 
@@ -136,17 +151,18 @@ means a small overlay change; pins may still move for easier routing.
 | D2 | Radio module: NORA-B106, assembled by PCBWay, ENIG finish | Denis | After PCBWay confirms |
 | D3 | Battery: EEMB 653042, 820 mAh | Denis | Decided 2026-12-29 |
 | D4 | Charger: Adafruit 4755 board | Denis | Decided 2026-12-29 |
-| D5 | 3.0 V rail, low-dropout regulator | Claude proposes | Proposed |
-| D6 | On/off method with the case closed | Denis | Open |
-| D7 | One USB-C, on the node board, wired as in section 5 | Denis | Proposed |
+| D5 | 3.0 V rail, TPS7A2030 regulator | Claude proposes | Proposed |
+| D6 | On/off: slide switch beside the USB-C, reached through the same sealed opening | Claude proposes | Proposed |
+| D7 | One USB-C, on the node board, wired as in section 5, with power selector JP1 | Denis | Decided 2026-12-29 |
 | D8 | KiCad 10 | Claude proposes | Proposed |
-| D9 | Enclosure: dust-tight, splash-proof, screwed lid, printed TPU gasket | Denis | Decided 2026-12-29 |
+| D9 | Enclosure: IP67 target, screwed lid, printed TPU gasket | Denis | Decided 2026-12-29 |
 
 ## 8. Datasheets read
 
 - TI BQ2407x, SLUS810N (October 2021)
 - u-blox NORA-B1, UBX-20027119 R13
 - u-blox NORA-B1 system integration manual, UBX-20027617 R10 (antenna and soldering sections)
+- TI TPS7A20, SBVS338H (July 2024)
 - Adafruit BQ24074 charger guide (2026-02-04)
 - PCBWay assembly capabilities page
 - ADXL313 (supply and package only)
