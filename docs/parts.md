@@ -25,7 +25,8 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 | ADXL313 supply capacitor C10 | 10 uF 10 V tantalum | 3216-18 (case A) | Easy, polarized | CP_EIA-3216-18 [K] | Exact part |
 | Reset and user buttons | C&K KMR221GLFS | SMD, 4 pads | Easy | SW_Push KMR2 [K] | Stock |
 | LEDs: status, recording, Bluetooth | Yellow-green, red, yellow; about 0.5 mA with 2.4 k | 0603 | Easy | LED_0603 [K] | Exact parts: 2.1 V maximum at low current, bright enough at 0.5 mA |
-| Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | - |
+| Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | Exact part, with a keyed shroud if it fits the pads |
+| Serial console | 1x3 pin header | Through-hole, 2.54 mm | Easy | PinHeader 1x03 [K] | - |
 | Resistors, capacitors | - | 0402 where possible (Denis); larger where value or voltage needs it | Fine tip | Standard | - |
 
 ## Notes

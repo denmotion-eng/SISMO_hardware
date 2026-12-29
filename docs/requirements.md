@@ -183,6 +183,7 @@ means a small overlay change; pins may still move for easier routing.
 - TI TPS7A20, SBVS338H (July 2024)
 - Adafruit BQ24074 charger guide (2026-02-04)
 - PCBWay assembly capabilities page
+- Nordic nRF5340 DK user guide, "Programming an external board" (P19: needs 3 V and pin 3 at GND)
 - ADXL313 (supply and package only)
 - Raytac MDBT53-1M / P1M, Ver. D (searched for the points above, not read in full)
 
