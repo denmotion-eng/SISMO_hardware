@@ -118,7 +118,7 @@ One USB-C connector, on the node board. Four wires join the node board to the 47
 
 - Three pins and one shunt, so USB 5 V can never be joined to the 4755 output. Never bridge all three.
 - In the car a shunt can shake loose: solder a wire link across 1-2 on the nodes that go on the road.
-- First drawing: [power_v0.2.pdf](schematic/power_v0.2.pdf).
+- First drawing: [power_v0.3.pdf](schematic/power_v0.3.pdf).
 - R3 and R4 (3.3 ohm) stop the overshoot when a USB cable is plugged in. Estimate in
   `tools/usb_hotplug.py`: about 8 V worst case on the 5 V line, 5.25 V after the resistors. Limits:
   5.8 V for the nRF5340 VBUS pin, 6.5 V for the regulator input [D]. To confirm with a scope.
@@ -154,7 +154,7 @@ means a small overlay change; pins may still move for easier routing.
 | LEDs, on when low: status / recording / Bluetooth | P0.28 / P0.29 / P0.30, as LED1 to LED3 on the DK |
 | User button, to GND | P0.23, as button 1 on the DK |
 | Battery voltage | P0.04 (AIN0) |
-| Spare, on test pads | P0.24 / P0.31 |
+| Spare, on test pads | P1.08 / P1.09 |
 | Charger status | not connected |
 
 ## 7. Decisions

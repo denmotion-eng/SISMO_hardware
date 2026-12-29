@@ -8,9 +8,9 @@ B, I, O = "bidirectional", "input", "output"
 # key, title, page, x, y, w, h, left pins, right pins: (name, type, row)
 SHEETS = [
     ("power", "Power", 2, 35.56, 50.8, 45.72, 35.56, [],
-     [("VBUS_MCU", O, 0), ("USB_DP", B, 1), ("USB_DM", B, 2), ("VBAT_SENSE", O, 3)]),
+     [("USB_DP", B, 0), ("USB_DM", B, 1), ("VBAT_SENSE", O, 2)]),
     ("mcu", "Processor", 3, 116.84, 50.8, 50.8, 101.6,
-     [("VBUS_MCU", I, 0), ("USB_DP", B, 1), ("USB_DM", B, 2), ("VBAT_SENSE", I, 3)],
+     [("USB_DP", B, 0), ("USB_DM", B, 1), ("VBAT_SENSE", I, 2)],
      [("FLASH_CS", O, 0), ("FLASH_SCK", O, 1), ("FLASH_MOSI", O, 2), ("FLASH_MISO", I, 3),
       ("ACC_CS", O, 5), ("ACC_SCK", O, 6), ("ACC_MOSI", O, 7), ("ACC_MISO", I, 8), ("ACC_INT1", I, 9),
       ("I2C_SCL", O, 10), ("I2C_SDA", B, 11),
@@ -44,6 +44,6 @@ for n, pts in ends.items():
 with open("hardware/sismo_node/sismo_node.kicad_sch", "w") as f:
     f.write(f'''(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT}") (paper "A4")
-(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.2") (comment 1 "Overview; flash, sensors and debug sheets to come"))
+(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.3") (comment 1 "Overview; flash, sensors and debug sheets to come"))
 (lib_symbols)
 ''' + "\n".join(out) + '\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n')

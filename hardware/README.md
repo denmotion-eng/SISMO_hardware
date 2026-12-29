@@ -20,3 +20,11 @@ Firmware changes needed for this board, so far:
 - Console UART: no RTS/CTS.
 - Flash: W25Q512JV, single SPI, 4-byte addressing.
 - VDDH tied to VDD: normal voltage mode, 3.0 V.
+
+Drawing rules for every sheet:
+
+- Direct wires wherever possible; sheet connectors only between sheets. A name on a wire only identifies it.
+- Parts are drawn next to the pin they belong to on the PCB: damping resistors at the driving pin,
+  capacitors at the pin they filter.
+- I2C pull-ups sit on the processor sheet, at the master.
+- Each sheet explains what its parts or signals do.
