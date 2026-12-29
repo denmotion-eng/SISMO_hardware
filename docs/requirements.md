@@ -1,6 +1,6 @@
 # SISMO sensor node: hardware requirements (Phase 1 draft)
 
-Status: draft 0.7, 2026-12-29. Not approved. Nothing is designed yet.
+Status: draft 0.8, 2026-12-29. Not approved. Nothing is designed yet.
 
 Board: the battery-powered wheel sensor node (SISMO_node firmware, nRF5340), 4 per car.
 The receiver (Seeed XIAO nRF52840) needs no PCB, only an enclosure, later.
@@ -118,6 +118,11 @@ One USB-C connector, on the node board. Four wires join the node board to the 47
 
 - Three pins and one shunt, so USB 5 V can never be joined to the 4755 output. Never bridge all three.
 - In the car a shunt can shake loose: solder a wire link across 1-2 on the nodes that go on the road.
+- First drawing: [power_v0.1.pdf](schematic/power_v0.1.pdf).
+- R3 and R4 (3.3 ohm) stop the overshoot when a USB cable is plugged in. Estimate in
+  `tools/usb_hotplug.py`: about 8 V worst case on the 5 V line, 5.25 V after the resistors. Limits:
+  5.8 V for the nRF5340 VBUS pin, 6.5 V for the regulator input [D]. To confirm with a scope.
+- Battery voltage: half of the regulator's enable voltage, on an analog pin.
 - Switch on the enable pin: it carries almost no current, and the battery still charges when off.
 - Wires 1 and 2 carry up to about 0.5 A. Locking connector on the node board, soldered at the 4755.
 - To stay within a 500 mA USB port, the 4755's EN1/EN2 jumpers can set a 500 mA input limit [D].

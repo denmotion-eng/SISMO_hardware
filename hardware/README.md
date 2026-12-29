@@ -1,6 +1,8 @@
 # KiCad project
 
-Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The schematic is still an empty root sheet.
+Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The power sheet is drawn; MCU, flash,
+sensors and debug sheets follow. `tools/draw_power.py` made its first version: once the sheet has been
+edited in KiCad, do not run it again.
 
 `sismo.kicad_sym` and `sismo.pretty` hold our own parts. They are generated: edit
 `tools/make_library.py`, not the files, and check `docs/pin_tables.md` against the datasheets.

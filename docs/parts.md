@@ -19,6 +19,7 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 | On/off switch | C&K OS102011MA1QN1 | Through-hole, right angle [W] | Easy | OS102011MA1Q [K] | Minimum temperature: -30 C or -10 C, listings disagree [W] |
 | Power selector JP1 | 1x3 pin header and shunt | Through-hole, 2.54 mm | Easy | PinHeader 1x03 [K] | - |
 | Charger cable | JST GH, 4-pin, locking | 1.25 mm pitch, SMD | Fine tip | SM04B-GHS-TB [K] | - |
+| Power sheet passives | See the schematic | 3.3 ohm 0603, 4.7 uF 16 V 0805, 1 uF 25 V 0603, rest 0402 | Easy | Standard | Exact part numbers |
 | Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | - |
 | Resistors, capacitors | - | 0402 where possible (Denis); larger where value or voltage needs it | Fine tip | Standard | - |
 
