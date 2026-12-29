@@ -1,6 +1,6 @@
 # SISMO sensor node: hardware requirements (Phase 1 draft)
 
-Status: draft 0.2, 2026-12-29. Not approved. Nothing is designed yet.
+Status: draft 0.3, 2026-12-29. Not approved. Nothing is designed yet.
 
 Board: the battery-powered wheel sensor node (SISMO_node firmware, nRF5340), 4 per car.
 The receiver (Seeed XIAO nRF52840) needs no PCB, only an enclosure, later.
@@ -22,8 +22,10 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 | Battery | EEMB 653042, 820 mAh, 30.5 x 44 x 6.8 mm (the spec said 200 to 500 mAh) | Denis; [W] |
 | Charging | Adafruit 4755 board (BQ24074), 0.5 A setting = about 445 mA = 0.54 C; blocked below 0 C by a thermistor | Denis; [S], [D] |
 | Temperature | Works down to -15 C; charged indoors only | [S] |
-| Sealing | IP67 enclosure, sealed or capped USB-C | [S] |
-| Mounting | Everything rigid; a moving battery adds its own vibration | [S] |
+| Sealing | Dust-tight and splash-proof (the spec asked for IP67); capped or sealed USB-C | Denis |
+| Mounting | On the car body, held by magnets, with tie-wrap holes in the base | Denis |
+| Opening | Lid held by screws, printed TPU gasket (Bambu Lab P1S) | Denis |
+| Inside | Everything rigid; a moving battery adds its own vibration | [S] |
 
 ## 2. Budgets (calculated from the spec)
 
@@ -59,12 +61,16 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
   reversed polarity destroys the 4755 [D]. Measure every cell before plugging it in.
 - **R8, switching off.** The BQ24074 cannot disconnect the battery [D]. Put a load switch or slide
   switch between the 4755 output and our regulator.
-- **R9, USB path.** On the 4755, the VBUS pad comes after a Schottky diode and is shared with the DC
-  jack, which accepts up to 10 V [D]. The nRF5340 needs 4.35 to 5.5 V on VBUS [D]. Proposed: put the
-  only USB-C connector on our board, take USB data and VBUS from it directly, and feed the 4755
-  through its VBUS pad. Never use the 4755's own USB or DC jack once assembled.
-- **R4, antenna.** Plastic lid over the antenna, no copper, battery or metal beside it. Being
-  mounted against a car body will still cost range; test early with the DK.
+- **R9, USB path.** See section 5. On the 4755, the VBUS pad comes after a Schottky diode and is
+  shared with the DC jack, which accepts up to 10 V [D]; the nRF5340 needs 4.35 to 5.5 V [D]. Never
+  use the 4755's own USB or DC jack once assembled.
+- **R4, antenna.** Plastic lid over the antenna; no copper, battery, charger or magnet within 10 mm.
+  The steel car body also costs range, so the antenna goes on the side away from the magnets.
+  Test early with the DK.
+- **R13, magnets.** They hold only on steel; check the chosen spot with a magnet first. The base must
+  sit flat and not rock, or it adds its own vibration. The tie wrap is the backup if a magnet lets go.
+- **R14, sealing.** Magnet pockets, tie-wrap holes and lid screws all stay outside the gasket line.
+  Splash-proof is less than the spec's IP67: no pressure washing or immersion.
 - **R5, flash untested.** Firmware has run only on the DK's 8 MB flash. Test a W25Q512JV
   before ordering boards.
 - **R6, sensor coupling.** The ADXL313 sits next to a mounting screw, away from the USB-C
@@ -78,7 +84,34 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 - **R12, assembly.** PCBWay states BGA down to 0.3 mm pitch with X-ray, 5 boards minimum, and accepts
   parts we supply. Ask them to confirm the NORA-B106, X-ray it, and handle it as MSL 3. Finish: ENIG.
 
-## 5. Pin map
+## 5. USB-C and power wiring (proposed)
+
+One USB-C connector, on the node board. Four wires join the node board to the 4755.
+
+```
+ USB-C on node board
+   D+ / D-    -> ESD protection -> nRF5340 USB pins (never leave the board)
+   CC1, CC2   -> 5.1 k each to GND (tells the charger or PC to supply 5 V)
+   VBUS (5 V) -> protection -+-> nRF5340 VBUS pin (USB detection and supply)
+                             +-> wire 1 -> 4755 VBUS pad
+   GND        ----------------> wire 2 -> 4755 GND
+
+ EEMB battery -> 4755 battery connector; thermistor -> 4755 THERM and GND
+
+ 4755 OUT -> wire 3 -> node board power switch -> 3.0 V regulator -> all node parts
+ 4755 GND -> wire 4 -> node board GND
+```
+
+- USB plugged in: the 4755 powers the node and charges the battery, with the switch on or off.
+- USB unplugged: the 4755 passes the battery to OUT.
+- Wires 1 and 2 carry up to about 0.5 A. Use a locking connector on the node board and solder the
+  4755 end, because of vibration.
+- To stay within a 500 mA USB port, the 4755's EN1/EN2 jumpers can set a 500 mA input limit [D].
+- PGOOD and CHG are pulled towards OUT (up to 4.4 V) through their LEDs [D]; do not wire them
+  directly to a 3.0 V nRF5340 pin.
+- To check: nRF5340 with USB 5 V present while its own supply is switched off.
+
+## 6. Pin map
 
 Starting point: the DK pins used by the firmware [F]. All exist on the NORA-B106 [D]. Keeping them
 means a small overlay change; pins may still move for easier routing.
@@ -94,21 +127,22 @@ means a small overlay change; pins may still move for easier routing.
 | USB D+ / D- / VBUS, SWDIO / SWDCLK / RESET | dedicated |
 | LED, button, battery voltage, charger status | to assign |
 
-## 6. Decisions
+## 7. Decisions
 
 | # | Decision | Owner | Status |
 |---|---|---|---|
 | D0 | Board is the sensor node, not the receiver | Denis | Decided 2026-12-29 |
-| D1 | Mounting place and method near the wheel | Denis | **Next** |
+| D1 | Mounting: car body, magnets plus tie-wrap holes | Denis | Decided 2026-12-29; exact spot open |
 | D2 | Radio module: NORA-B106, assembled by PCBWay, ENIG finish | Denis | After PCBWay confirms |
 | D3 | Battery: EEMB 653042, 820 mAh | Denis | Decided 2026-12-29 |
 | D4 | Charger: Adafruit 4755 board | Denis | Decided 2026-12-29 |
 | D5 | 3.0 V rail, low-dropout regulator | Claude proposes | Proposed |
 | D6 | On/off method with the case closed | Denis | Open |
-| D7 | USB-C on our board, sealed connector or IP67 cap | Denis | Proposed (R9) |
-| D8 | KiCad version | Denis | Open |
+| D7 | One USB-C, on the node board, wired as in section 5 | Denis | Proposed |
+| D8 | KiCad 10 | Claude proposes | Proposed |
+| D9 | Enclosure: dust-tight, splash-proof, screwed lid, printed TPU gasket | Denis | Decided 2026-12-29 |
 
-## 7. Datasheets read
+## 8. Datasheets read
 
 - TI BQ2407x, SLUS810N (October 2021)
 - u-blox NORA-B1, UBX-20027119 R13
