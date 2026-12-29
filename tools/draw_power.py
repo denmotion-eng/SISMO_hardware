@@ -158,25 +158,3 @@ for i, (ref, net) in enumerate((("TP1", "VBUS"), ("TP2", "VSYS"), ("TP3", "+3V0"
 s.text("JP1 1-2: battery / charger (normal, solder a link for driving)     JP1 2-3: USB 5 V only (development)\n"
        "JP1 open: insert a current meter     Never bridge all three pins.", 91.5, 168.6)
 s.save("hardware/sismo_node/power.kicad_sch", "0.2", "2026-12-29")
-
-# ---- Root sheet ----
-root = Sheet("root", "", "", 1)
-sheet_pins = [("VBUS_MCU", "output"), ("VBAT_SENSE", "output"), ("USB_DP", "bidirectional"), ("USB_DM", "bidirectional")]
-x0, y0, w, h = 50.8, 50.8, 45.72, 30.48
-eff = "(effects (font (size 1.27 1.27))"
-p = " ".join(f'(pin "{n}" {t} (at {x0 + w} {y0 + 7.62 + i * 5.08} 0) {root.uid()} {eff} (justify right)))'
-             for i, (n, t) in enumerate(sheet_pins))
-with open("hardware/sismo_node/sismo_node.kicad_sch", "w") as fh:
-    fh.write(f'''(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
-(uuid "6f0c1f2e-5b0a-4c53-9a1e-51570de00001") (paper "A4")
-(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.1") (comment 1 "Overview; more sheets to come"))
-(lib_symbols)
-(sheet (at {x0} {y0}) (size {w} {h}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "{s.sheet_uuid}")
-(property "Sheetname" "Power" (at {x0} {y0 - 0.7} 0) {eff} (justify left bottom)))
-(property "Sheetfile" "power.kicad_sch" (at {x0} {y0 + h + 0.6} 0) {eff} (justify left top)))
-{p}
-(instances (project "sismo_node" (path "/6f0c1f2e-5b0a-4c53-9a1e-51570de00001" (page "2")))))
-(sheet_instances (path "/" (page "1")))
-(embedded_fonts no))
-''')

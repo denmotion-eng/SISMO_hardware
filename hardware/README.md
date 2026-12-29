@@ -1,8 +1,8 @@
 # KiCad project
 
-Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The power sheet is drawn; MCU, flash,
-sensors and debug sheets follow. `tools/draw_power.py` made its first version: once the sheet has been
-edited in KiCad, do not run it again.
+Open `sismo_node/sismo_node.kicad_pro` with KiCad 10. The power and processor sheets are drawn;
+flash, sensors and debug sheets follow. The `tools/draw_*.py` scripts made the first versions: once a
+sheet has been edited in KiCad, do not run its script again.
 
 `sismo.kicad_sym` and `sismo.pretty` hold our own parts. They are generated: edit
 `tools/make_library.py`, not the files, and check `docs/pin_tables.md` against the datasheets.
@@ -13,3 +13,10 @@ copper-to-edge rule has to allow that.
 
 Flash: the centre pad has no electrical function; tie it to GND and put no open vias under it
 (Winbond datasheet, section 9.1).
+
+Firmware changes needed for this board, so far:
+
+- LFXO: internal load capacitance 9 pF (the DK uses 7).
+- Console UART: no RTS/CTS.
+- Flash: W25Q512JV, single SPI, 4-byte addressing.
+- VDDH tied to VDD: normal voltage mode, 3.0 V.

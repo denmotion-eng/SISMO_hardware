@@ -1,6 +1,6 @@
 # SISMO sensor node: hardware requirements (Phase 1 draft)
 
-Status: draft 0.9, 2026-12-29. Not approved. Nothing is designed yet.
+Status: draft 0.10, 2026-12-29. Not approved. Nothing is designed yet.
 
 Board: the battery-powered wheel sensor node (SISMO_node firmware, nRF5340), 4 per car.
 The receiver (Seeed XIAO nRF52840) needs no PCB, only an enclosure, later.
@@ -147,10 +147,14 @@ means a small overlay change; pins may still move for easier routing.
 | I2C SDA / SCL (TWIM1; TMP1075, SHT40) | P1.02 / P1.03 |
 | Flash, single SPI on the QSPI peripheral: IO0 / IO1 / SCK / CS | P0.13 / P0.14 / P0.17 / P0.18 |
 | Freed (flash IO2, IO3 pulled up, not routed) | P0.15 / P0.16 |
-| Console UART | P0.19 to P0.22 |
+| Console UART TX / RX (no flow control) | P0.20 / P0.22 |
+| SWO | P0.11 |
 | 32.768 kHz crystal | P0.00 / P0.01 |
 | USB D+ / D- / VBUS, SWDIO / SWDCLK / RESET | dedicated |
-| LED, button, battery voltage, charger status | to assign |
+| LED (on when low) / user button (to GND) | P0.28 / P0.23, as LED1 and button 1 on the DK |
+| Battery voltage | P0.04 (AIN0) |
+| Spare, on test pads | P0.29 / P0.30 |
+| Charger status | not connected |
 
 ## 7. Decisions
 
