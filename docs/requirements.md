@@ -151,9 +151,10 @@ means a small overlay change; pins may still move for easier routing.
 | SWO | P0.11 |
 | 32.768 kHz crystal | P0.00 / P0.01 |
 | USB D+ / D- / VBUS, SWDIO / SWDCLK / RESET | dedicated |
-| LED (on when low) / user button (to GND) | P0.28 / P0.23, as LED1 and button 1 on the DK |
+| LEDs, on when low: status / recording / Bluetooth | P0.28 / P0.29 / P0.30, as LED1 to LED3 on the DK |
+| User button, to GND | P0.23, as button 1 on the DK |
 | Battery voltage | P0.04 (AIN0) |
-| Spare, on test pads | P0.29 / P0.30 |
+| Spare, on test pads | P0.24 / P0.31 |
 | Charger status | not connected |
 
 ## 7. Decisions

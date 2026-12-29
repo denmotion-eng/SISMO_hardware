@@ -53,7 +53,7 @@ left = {"D8": ("VBAT_SENSE", "input"), "B3": ("SWO", "output"), "D2": ("FLASH_MO
 right = {"B4": ("I2C_SDA", "bidirectional"), "A3": ("I2C_SCL", "output"), "G4": ("ACC_INT1", "input"),
          "G8": ("ACC_CS", "output"), "G9": ("ACC_MOSI", "output"), "F8": ("ACC_MISO", "input"),
          "F9": ("ACC_SCK", "output")}
-local = {"D7": "BUTTON", "J8": "LED", "H7": "SPARE1", "H8": "SPARE2"}
+local = {"D7": "BUTTON", "J8": "LED_STATUS", "H7": "LED_REC", "H8": "LED_BLE", "H1": "SPARE1", "J9": "SPARE2"}
 for num, (px, py) in b.items():
     if num in left:
         s.wire((px, py), (px - 5.08, py))
@@ -68,28 +68,52 @@ for num, (px, py) in b.items():
         s.nc((px, py))
 
 # ---- 3. LED, buttons ----
-s.box(15.24, 106.68, 147.32, 160.02, "3. LED, buttons and spare pins")
-s.power("+3V0", 27.94, 127)
-s.add("Device:R", "R7", "1k", 38.1, 127, 90, fp=R4, **ABOVE)
-s.wire((27.94, 127), (34.29, 127))
-d = s.add("Device:LED", "D1", "Green", 52.07, 127, 180, fp="LED_SMD:LED_0603_1608Metric",
-          fields={"Note": "Forward voltage about 2 V"}, rpos=(0, -4.6, "center"), vpos=(0, 3.4, "center"))
-s.wire((41.91, 127), d["2"])
-s.wire(d["1"], (62.23, 127))
-s.label("LED", 62.23, 127)
+s.box(15.24, 106.68, 147.32, 193.04, "3. LEDs, buttons and spare pins")
+LEDS = (("D1", "R7", "Green", "LED_STATUS", "STATUS: node is on and healthy"),
+        ("D2", "R8", "Red", "LED_REC", "RECORDING: writing to flash"),
+        ("D3", "R9", "Yellow", "LED_BLE", "BLUETOOTH: receiver connected"))
+for i, (ref, res, colour, net, use) in enumerate(LEDS):
+    y0 = 127 + i * 17.78
+    s.power("+3V0", 22.86, y0)
+    s.add("Device:R", res, "2.4k", 33.02, y0, 90, fp=R4, **ABOVE)
+    s.wire((22.86, y0), (29.21, y0))
+    d = s.add("Device:LED", ref, colour, 46.99, y0, 180, fp="LED_SMD:LED_0603_1608Metric",
+              fields={"Note": "Forward voltage 2.1 V maximum; no blue, white or pure green"},
+              rpos=(0, -4.6, "center"), vpos=(0, 3.0, "center"))
+    s.wire((36.83, y0), d["2"])
+    s.wire(d["1"], (55.88, y0))
+    s.label(net, 55.88, y0)
+    s.text(use, 22, y0 + 5.2)
 KMR = "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2"
-for ref, name, net, y0 in (("SW2", "RESET", "RESET_N", 127), ("SW3", "USER", "BUTTON", 144.78)):
-    k = s.add("Switch:SW_Push", ref, name, 101.6, y0, fp=KMR, fields={"MPN": "KMR221GLFS", "Manufacturer": "C&K"},
+for ref, name, net, y0, use in (("SW2", "RESET", "RESET_N", 127, "Restarts the node"),
+                                ("SW3", "USER", "BUTTON", 147.32, "For firmware, such as\\nstarting a recording")):
+    k = s.add("Switch:SW_Push", ref, name, 104.14, y0, fp=KMR, fields={"MPN": "KMR221GLFS", "Manufacturer": "C&K"},
               rpos=(0, -5.6, "center"), vpos=(0, 2.6, "center"))
-    s.wire((83.82, y0), k["1"])
-    s.label(net, 83.82, y0)
-    s.wire(k["2"], (111.76, y0), (111.76, y0 + 2.54))
-    s.power("GND", 111.76, y0 + 2.54)
-for ref, net, x in (("TP5", "SPARE1", 27.94), ("TP6", "SPARE2", 48.26)):
-    s.add("Connector:TestPoint", ref, net, x, 144.78, fp="TestPoint:TestPoint_Pad_D1.5mm",
+    s.wire((86.36, y0), k["1"])
+    s.label(net, 86.36, y0)
+    s.wire(k["2"], (114.3, y0), (114.3, y0 + 2.54))
+    s.power("GND", 114.3, y0 + 2.54)
+    s.text(use, 86, y0 + 5.2)
+for ref, net, x in (("TP5", "SPARE1", 90.17), ("TP6", "SPARE2", 110.49)):
+    s.add("Connector:TestPoint", ref, net, x, 172.72, fp="TestPoint:TestPoint_Pad_D1.5mm",
           rpos=(1.8, -3.4, "left"), vpos=(0, 0, "center"), hide_value=True)
-    s.wire((x, 144.78), (x, 149.86))
-    s.label(net, x, 149.86)
-s.text("LED: P0.28, on when low\\nUSER: P0.23, internal pull-up\\nSame pins as LED1 and\\nbutton 1 of the DK", 116, 124)
-s.text("Free pins, for timing tests", 25, 153.5)
-s.save("hardware/sismo_node/mcu.kicad_sch", "0.1", "2026-12-29")
+    s.wire((x, 172.72), (x, 177.8))
+    s.label(net, x, 177.8)
+s.text("Free pins on test pads, for timing tests", 86, 181)
+s.text("LEDs light when the pin is low, about 0.5 mA each.\\nSame pins as LED1, LED2 and LED3 of the nRF5340 DK.", 22, 182)
+
+# ---- 4. Functions ----
+s.box(149.86, 121.92, 281.94, 163.83, "4. What each signal group does")
+rows = (("ACC_*", "Accelerometer (SPI, 3200 samples/s). INT1 = samples ready"),
+        ("I2C_*", "Enclosure temperature, optional humidity sensor"),
+        ("FLASH_*", "64 MB recording memory (standard SPI)"),
+        ("USB_*, VBUS_MCU", "Download of recordings, USB cable detection"),
+        ("VBAT_SENSE", "Half of the battery voltage (analog input)"),
+        ("UART_*", "Text console for development"),
+        ("SWDIO, SWDCLK, SWO", "Programming and debugging"),
+        ("RESET_N", "Restart, from SW2 or the debugger"),
+        ("BUTTON, LED_*", "User button and the three LEDs"))
+for i, (sig, use) in enumerate(rows):
+    s.text(sig, 153, 130.2 + i * 3.5)
+    s.text(use, 183, 130.2 + i * 3.5)
+s.save("hardware/sismo_node/mcu.kicad_sch", "0.2", "2026-12-29")
