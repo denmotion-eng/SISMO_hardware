@@ -19,7 +19,7 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 | On/off switch | C&K OS102011MA1QN1 | Through-hole, right angle [W] | Easy | OS102011MA1Q [K] | Minimum temperature: -30 C or -10 C, listings disagree [W] |
 | Power selector JP1 | 1x3 pin header and shunt | Through-hole, 2.54 mm | Easy | PinHeader 1x03 [K] | - |
 | Charger cable | JST GH, 4-pin, locking | 1.25 mm pitch, SMD | Fine tip | SM04B-GHS-TB [K] | - |
-| Power sheet passives | See the schematic | 3.3 ohm 0603, 4.7 uF 16 V 0805, 1 uF 25 V 0603, rest 0402 | Easy | Standard | Exact part numbers |
+| Power sheet passives | See the schematic | 3.3 ohm 0603, 22 uF 16 V 1206, 4.7 uF 16 V 0805, 1 uF 25 V 0603, rest 0402 | Easy | Standard | Exact part numbers |
 | Debug | 10-pin SWD header | 1.27 mm pitch, SMD | Fine tip | PinHeader 2x05 1.27 [K] | - |
 | Resistors, capacitors | - | 0402 where possible (Denis); larger where value or voltage needs it | Fine tip | Standard | - |
 
@@ -29,8 +29,7 @@ library, [V] still to verify. Stock and prices change; check again before orderi
 - ADXL313 supply: 1 uF tantalum at VS, 0.1 uF ceramic at VDD I/O, with footprints for the optional
   10 uF and series resistor (100 ohm at most) [D].
 - NORA-B106 takes one reflow only [D]: all SMD parts on its side; through-hole parts soldered after.
-- The switch drives the regulator's enable pin. Off, the regulator draws 0.2 uA at most [D]; the
-  charger still draws a few uA from the battery.
+- The switch cuts the regulator input. When off, only the charger draws a few uA from the battery.
 - The USB-C and the switch sit side by side on one board edge, away from the antenna edge.
   A plug seals both. Neither part is waterproof itself, so they are exposed while it is open.
 - 0402 exceptions: regulator input and 5 V capacitors (0603 or larger, since small ceramics lose

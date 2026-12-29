@@ -81,13 +81,13 @@ s.text("R3 stops the voltage spike when the cable is plugged in.\nThe pin's abso
 
 # ---- 3. Battery voltage ----
 s.box(139.7, 78.74, 276.86, 114.3, "3. Battery voltage measurement (half of the supply)")
-s.wire((149.86, 88.9), (160.02, 88.9))
-s.label("REG_EN", 149.86, 88.9)
-s.add("Device:R", "R6", "1M 1%", 160.02, 92.71, fp=R4, **SIDE)
-s.add("Device:R", "R7", "1M 1%", 160.02, 100.33, fp=R4, **SIDE)
+s.wire((146.05, 88.9), (160.02, 88.9))
+s.label("VIN_REG_SW", 146.05, 88.9)
+s.add("Device:R", "R5", "1M 1%", 160.02, 92.71, fp=R4, **SIDE)
+s.add("Device:R", "R6", "1M 1%", 160.02, 100.33, fp=R4, **SIDE)
 s.power("GND", 160.02, 104.14)
 s.wire((160.02, 96.52), (193.04, 96.52))
-cap("C6", "100nF", 177.8, 96.52, C4, "X7R")
+cap("C4", "100nF", 177.8, 96.52, C4, "X7R")
 s.junction((160.02, 96.52), (177.8, 96.52))
 s.hlabel("VBAT_SENSE", "output", 193.04, 96.52)
 s.text("Taken after the switch, so it draws nothing when off.\nJP1 1-2, USB unplugged: battery voltage.\n"
@@ -116,29 +116,27 @@ jp = s.add("Jumper:Jumper_3_Bridged12", "JP1", "BAT / USB", 111.76, 129.54,
            rpos=(0, -5.8, "center"), vpos=(0, -3.7, "center"))
 s.wire((97.79, 129.54), jp["1"])
 s.label("VSYS", 97.79, 129.54)
-s.add("Device:R", "R4", "3.3R", 124.46, 129.54, 90, fp=R6, **ABOVE)
-s.wire(jp["3"], (120.65, 129.54))
-s.wire((128.27, 129.54), (133.35, 129.54))
-s.power("VBUS", 133.35, 129.54)
-s.wire(jp["2"], (111.76, 137.16), (205.74, 137.16))
-s.label("VIN_REG", 114.3, 137.16)
-cap("C3", "4.7uF 16V", 127, 137.16, C8, "X7R, place at U2 pin 1")
-s.power("PWR_FLAG", 142.24, 137.16)
-s.add("Device:R", "R5", "10k", 154.94, 140.97, fp=R4, **SIDE)
-s.junction((127, 137.16), (142.24, 137.16), (154.94, 137.16))
-sw = s.add("Switch:SW_SPDT", "SW1", "ON / OFF", 175.26, 152.4, 0, True,
+s.wire(jp["3"], (124.46, 129.54))
+s.power("VBUS", 124.46, 129.54)
+sw = s.add("Switch:SW_SPDT", "SW1", "ON / OFF", 142.24, 137.16,
            fp="Button_Switch_THT:SW_Slide_SPDT_Angled_CK_OS102011MA1Q",
            fields={"MPN": "OS102011MA1QN1", "Manufacturer": "C&K"},
            rpos=(0, -7.0, "center"), vpos=(0, -5.0, "center"))
-s.wire((154.94, 144.78), (154.94, 149.86), sw["1"])
-s.text("ON", 164.5, 147.2)
-s.wire(sw["3"], (165.1, 154.94), (165.1, 158.75))
-s.power("GND", 165.1, 158.75)
-s.text("OFF", 166, 155.6)
-s.wire(sw["2"], (198.12, 152.4), (198.12, 139.7), (205.74, 139.7))
-s.label("REG_EN", 182.88, 152.4)
-cap("C4", "100nF", 193.04, 152.4, C4, "X7R, holds the regulator on through switch vibration")
-s.junction((193.04, 152.4))
+s.wire(jp["2"], (111.76, 137.16), sw["2"])
+s.label("VIN_REG", 114.3, 137.16)
+s.nc(sw["3"])
+s.text("ON", 148.5, 131.9)
+s.text("OFF", 149, 140.2)
+s.wire(sw["1"], (154.94, 134.62), (154.94, 137.16), (175.26, 137.16))
+s.label("VIN_REG_SW", 156.21, 137.16)
+s.add("Device:R", "R4", "3.3R", 179.07, 137.16, 90, fp=R6, **ABOVE)
+s.wire((182.88, 137.16), (205.74, 137.16))
+s.label("VIN_LDO", 183.5, 137.16)
+cap("C3", "22uF 16V", 187.96, 137.16, "Capacitor_SMD:C_1206_3216Metric",
+    "X7R or X5R, place at U2 pin 1; rides through switch bounce")
+s.power("PWR_FLAG", 196.85, 137.16)
+s.wire((201.93, 137.16), (201.93, 139.7), (205.74, 139.7))
+s.junction((187.96, 137.16), (196.85, 137.16), (201.93, 137.16))
 r = s.add("Regulator_Linear:TPS7A20xxxDBV", "U2", "TPS7A2030PDBVR", 213.36, 139.7,
           fp="Package_TO_SOT_SMD:SOT-23-5", fields={"MPN": "TPS7A2030PDBVR", "Manufacturer": "Texas Instruments"},
           rpos=(0, -8.0, "center"), vpos=(0, -6.0, "center"))
@@ -147,6 +145,7 @@ s.wire(r["5"], (246.38, 137.16))
 cap("C5", "4.7uF 10V", 231.14, 137.16, C6, "X7R, place at U2 pin 5")
 s.junction((231.14, 137.16))
 s.power("+3V0", 246.38, 137.16)
+s.text("R4 limits the inrush through SW1 and the USB plug-in spike.\nC3 is large so that a brief contact bounce does not reset the node.", 91.5, 153)
 for i, (ref, net) in enumerate((("TP1", "VBUS"), ("TP2", "VSYS"), ("TP3", "+3V0"), ("TP4", "GND"))):
     x = 220.98 + i * 13.97
     s.add("Connector:TestPoint", ref, net, x, 160.02, fp="TestPoint:TestPoint_Pad_D1.5mm",
@@ -158,7 +157,7 @@ for i, (ref, net) in enumerate((("TP1", "VBUS"), ("TP2", "VSYS"), ("TP3", "+3V0"
         s.power(net, x, 163.83, down=net != "GND")
 s.text("JP1 1-2: battery / charger (normal, solder a link for driving)     JP1 2-3: USB 5 V only (development)\n"
        "JP1 open: insert a current meter     Never bridge all three pins.", 91.5, 168.6)
-s.save("hardware/sismo_node/power.kicad_sch", "0.1", "2026-12-29")
+s.save("hardware/sismo_node/power.kicad_sch", "0.2", "2026-12-29")
 
 # ---- Root sheet ----
 root = Sheet("root", "", "", 1)
