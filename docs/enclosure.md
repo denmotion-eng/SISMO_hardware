@@ -1,0 +1,42 @@
+# Node enclosure (Phase 4, rough draft, 2026-12-30)
+
+3D model: <https://claude.ai/artifact/ThJWkeKCCh8i3RkGGPiNwW> (private to Denis)
+
+A two-part 3D-printed case: base and screwed lid, printed gasket, one soft plug over the USB-C and
+the switch. The battery lies beside the node board, under a screwed bridge that carries the charger.
+Three rubber-coated magnets and the tie-wrap slots are outside the gasket line.
+
+- Overall: 130 x 90 x 41 mm with feet and magnets. Weight about 210 g (calculated).
+- IP67 is the goal, not proven.
+
+## Values for the PCB layout
+
+Millimetres, seen from above, origin at the front left corner; the USB-C edge is the front.
+
+| Item | Value |
+|---|---|
+| Outline | 40 wide x 54 deep, 1.6 thick, corner radius 3 |
+| M3 holes, 3.2 diameter | (3.5, 3.5), (36.5, 3.5), (3.5, 40), (36.5, 40) |
+| Clear area under each hole | 8 diameter |
+| Two plain rests, no metal, 5 diameter | (3, 51), (37, 51) |
+| USB-C | centre x = 13, face flush with the front edge |
+| Slide switch | body centre x = 26.5, pin row 2.5 behind the front edge |
+| Radio module | centre x = 20, antenna end on the back edge |
+| ADXL313 | next to the hole at (3.5, 40), around (3.5, 33) |
+| Tallest part above the board | 12 |
+| Leads below the board | 3 |
+| LED window in the lid | 20 x 7, centre (20, 24) |
+
+## Guesses to replace with measurements
+
+- Magnet neck: diameter (8 mm guessed) and thread depth
+- Battery with its cable
+- Charger board height: 12.6 mm used, which leaves 1.6 mm under the lid
+- Slide switch height
+
+## Open points for the final case (Phase 7)
+
+- The lid may bend 0.1 to 0.5 mm between screws (hand estimate) while the gasket is squeezed only 0.4 mm.
+  Try 2 mm silicone cord first (it fits the same groove); stiffen the lid or add screws if it leaks.
+- Filament: ASA (better with sun and heat) or PETG.
+- Charger screws: 5 mm nylon. Their holes are blind, so they should not reach the battery below.
