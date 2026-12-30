@@ -3,7 +3,7 @@
 Things only you can do or decide. Claude adds items as the design moves on.
 To tick one: edit this file on GitHub and change `[ ]` to `[x]`, or just tell Claude.
 
-Last update: 2026-12-29
+Last update: 2026-12-30
 
 ## Now, while the schematic is drawn
 
@@ -47,6 +47,11 @@ Last update: 2026-12-29
 - [ ] PCBWay has confirmed the NORA-B106
 - [ ] All pin tables checked
 - [ ] Schematic PDFs reviewed and approved
+- [ ] **Power consumption of the whole circuit confirmed. No order before this.**
+  - [ ] Claude: table of every part, from the datasheets, for off, idle, connected, recording and
+        USB download; typical and worst case, average and peak
+  - [ ] Denis: measure the dev kit and sensor boards running the real firmware while recording
+  - [ ] Compare both with the limits: battery runtime, 100 mA switch, 300 mA regulator, 3.3 ohm R4
 - [ ] Layout and 3D view reviewed and approved
 - [ ] Stock checked for the NORA-B106, ADXL313 and W25Q512JVEIQ
 - [ ] Quantity decided (PCBWay assembly minimum: 5 boards; the car needs 4 nodes)

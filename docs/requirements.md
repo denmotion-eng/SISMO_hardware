@@ -29,7 +29,7 @@ Source marks: **[S]** SISMO spec; **[W]** distributor or vendor web listing;
 
 ## 2. Budgets (calculated from the spec)
 
-- **Energy:** 10 mA average (estimate with margin, not measured) x 20 min = 3.3 mAh per run.
+- **Energy (to confirm before ordering the board, see the checklist):** 10 mA average (estimate with margin, not measured) x 20 min = 3.3 mAh per run.
   The 820 mAh cell at half capacity in the cold gives about 41 h.
 - **Recording time:** 3299.5 Hz / 676 samples = 4.88 blocks/s x 4096 B = 20.0 kB/s.
   67.1 MB / 20.0 kB/s = about 56 min, against 20 min needed.
