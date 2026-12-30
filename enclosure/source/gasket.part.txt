@@ -1,0 +1,29 @@
+partdown 3
+part "Lid gasket" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#e8743b"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by cut, material "Silicone cord, 2 mm" (density: 1150 kg/m3)
+
+  use base = part("base.part")
+  let mid_off = 1.9 mm + base.groove_w / 2
+
+  // Flat body that fills the groove loosely.
+  sketch low_plan on xy {
+    low_out = rect(base.cav_x + 2 * (mid_off + 1.15 mm), base.cav_y + 2 * (mid_off + 1.15 mm), corner: 6 mm + mid_off + 1.15 mm)
+    low_in = rect(base.cav_x + 2 * (mid_off - 1.15 mm), base.cav_y + 2 * (mid_off - 1.15 mm), corner: 6 mm + mid_off - 1.15 mm)
+    low = low_out - low_in
+  }
+  low = extrude(low_plan, 1.2 mm)
+
+  // Narrow crown that the lid squeezes by 0.4, so less force is needed.
+  sketch crown_plan on xy(1 mm) {
+    crown_out = rect(base.cav_x + 2 * (mid_off + 0.45 mm), base.cav_y + 2 * (mid_off + 0.45 mm), corner: 6 mm + mid_off + 0.45 mm)
+    crown_in = rect(base.cav_x + 2 * (mid_off - 0.45 mm), base.cav_y + 2 * (mid_off - 0.45 mm), corner: 6 mm + mid_off - 0.45 mm)
+    crown = crown_out - crown_in
+  }
+  crown = extrude(crown_plan, 1 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

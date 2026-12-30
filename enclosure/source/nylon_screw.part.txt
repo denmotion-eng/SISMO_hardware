@@ -1,0 +1,14 @@
+partdown 3
+part "M2.5 nylon screw" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#f2f0e6"
+  bought
+  designation "Nylon pan-head screw M2.5 x 5"
+  // why: soft and short, so it should not reach or cut the battery below.
+  sketch shank_plan on xy { shank = circle(d: 2.1 mm) }
+  shank = extrude(shank_plan, 5 mm, down: true)
+  sketch head_plan on xy { head = circle(d: 4.5 mm) }
+  head = extrude(head_plan, 1.6 mm)
+  soft = fillet(edges(head.top, head.sides), 0.6 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

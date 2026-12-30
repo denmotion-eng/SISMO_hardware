@@ -1,0 +1,12 @@
+partdown 3
+part "Battery" {
+  color "#b9c4cf"
+  mass 18 g
+  bought
+  designation "EEMB 653042 Li-Po cell, 3.7 V 820 mAh, 30.5 x 44 x 6.8 mm"
+  // rough: catalogue size, without cable and connector. Measure the real one.
+  sketch plan on xy { outline = rect(30.5 mm, 44 mm, corner: 2 mm) }
+  cell = extrude(plan, 6.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame above = place(origin: [0, 0, 6.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Battery foam" {
+  material "PU foam" (density: 200 kg/m3)
+  color "#f2d9a0"
+  bought
+  designation "Soft closed-cell foam sheet, 2 mm, cut to 26 x 40 mm"
+  // Drawn squeezed to 1.5. It holds the battery and lets it swell a little.
+  sketch plan on xy { outline = rect(26 mm, 40 mm, corner: 2 mm) }
+  pad = extrude(plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

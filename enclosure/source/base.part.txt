@@ -1,0 +1,140 @@
+partdown 3
+part "Base" {
+  material "ASA"
+  color "#c9ced3"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by machine, material "6061-T6"
+
+  param cav_x = 82 mm in 82..110 mm "Inside length"
+  param cav_y = 61 mm in 61..80 mm "Inside width"
+  param wall_t = 3 mm in 2.4..4 mm "Wall thickness"
+  param floor_t = 3 mm in 2.4..5 mm "Floor thickness"
+  param rim_z = 30 mm in 30..40 mm "Height of the base"
+  param rim_w = 6.4 mm in 6..8 mm "Rim width"
+  param groove_w = 2.6 mm in 2.4..3 mm "Gasket groove width"
+  param groove_d = 1.6 mm in 1.4..2 mm "Gasket groove depth"
+  param board_x = -19 mm "Node board centre, X"
+  param board_y = 1 mm "Node board centre, Y"
+  param board_z = 12 mm in 10..14 mm "Underside of the node board"
+  param batt_x = 22 mm "Battery centre, X"
+  param bridge_z = 11.3 mm in 10.8..13 mm "Underside of the battery bridge"
+  param foot_t = 8.5 mm in 8..10 mm "Foot plate thickness"
+  // rough: the magnet's neck diameter isn't confirmed. Measure it before printing.
+  param neck_d = 8 mm in 6..12 mm "Magnet neck diameter"
+  param neck_seat = 5.4 mm in 4..7 mm "Magnet neck hole depth"
+  param insert_d = 4.1 mm in 3.9..4.6 mm "Hole for an M3 heat-set insert"
+
+  let end_x = cav_x / 2 + 8.5 mm
+  let mid_x = 6 mm
+  let mid_y = cav_y / 2 + 8.5 mm
+  let ends = [[-end_x, 26 mm], [-end_x, -26 mm], [end_x, 16 mm], [end_x, -16 mm]]
+  let mids = [[mid_x, mid_y], [mid_x, -mid_y]]
+  let magnet_x = cav_x / 2 + 13 mm
+  let magnets = [[magnet_x, 29 mm], [magnet_x, -29 mm], [-magnet_x, 0]]
+  let node_holes = [[board_x - 16.5 mm, board_y - 23.5 mm], [board_x + 16.5 mm, board_y - 23.5 mm], [board_x - 16.5 mm, board_y + 13 mm], [board_x + 16.5 mm, board_y + 13 mm]]
+  let node_rests = [[board_x - 17 mm, board_y + 24 mm], [board_x + 17 mm, board_y + 24 mm]]
+  let bridge_holes = [[batt_x, -26.5 mm], [batt_x - 9 mm, 26.5 mm]]
+
+  // One solid box, with screw columns outside the seal.
+  sketch body_plan on xy {
+    box = rect(cav_x + 2 * wall_t, cav_y + 2 * wall_t, corner: 6 mm + wall_t)
+    end_columns = repeat(circle(r: 7 mm), at: ends)
+    end_webs = repeat(rect(14 mm, 14 mm), at: [[7 mm - end_x, 26 mm], [7 mm - end_x, -26 mm], [end_x - 7 mm, 16 mm], [end_x - 7 mm, -16 mm]])
+    mid_columns = repeat(circle(r: 6 mm), at: mids)
+    mid_webs = rect(12 mm, 2 * mid_y, center: [mid_x, 0])
+    outline = round(box + end_columns + end_webs + mid_columns + mid_webs, 2 mm)
+  }
+  body = extrude(body_plan, rim_z)
+
+  // Thick foot plates carry the three magnets and the tie-wrap slots.
+  sketch foot_plan on xy {
+    pads = repeat(circle(r: 11 mm), at: magnets)
+    right_plate = rect(29 mm, 80 mm, center: [magnet_x - 3.5 mm, 0], corner: 11 mm)
+    left_plate = rect(26 mm, 62 mm, center: [2 mm - magnet_x, 0], corner: 7 mm)
+    outline = round(pads + right_plate + left_plate, 3 mm)
+  }
+  feet = extrude(foot_plan, foot_t)
+
+  // The rim flares out at 45 degrees, so it prints without supports.
+  sketch flare_low on xy(rim_z - 4 mm - (rim_w - wall_t)) { outline = rect(cav_x + 2 * wall_t, cav_y + 2 * wall_t, corner: 6 mm + wall_t) }
+  sketch flare_high on xy(rim_z - 4 mm) { outline = rect(cav_x + 2 * rim_w, cav_y + 2 * rim_w, corner: 6 mm + rim_w) }
+  flare = loft([flare_low, flare_high])
+  sketch rim_plan on xy(rim_z - 4 mm) { outline = rect(cav_x + 2 * rim_w, cav_y + 2 * rim_w, corner: 6 mm + rim_w) }
+  rim = extrude(rim_plan, 4 mm)
+
+  // The sealed space for the boards and the battery.
+  sketch cavity_plan on xy(rim_z) { outline = rect(cav_x, cav_y, corner: 6 mm) }
+  cavity = cut(cavity_plan, depth: rim_z - floor_t)
+
+  // Gasket groove, inside all screws. It also takes 2 mm silicone cord.
+  sketch groove_plan on xy(rim_z) {
+    groove_out = rect(cav_x + 2 * (1.9 mm + groove_w), cav_y + 2 * (1.9 mm + groove_w), corner: 7.9 mm + groove_w)
+    groove_in = rect(cav_x + 3.8 mm, cav_y + 3.8 mm, corner: 7.9 mm)
+    ring = groove_out - groove_in
+  }
+  groove = cut(groove_plan, depth: groove_d)
+
+  // Posts tie the node board stiffly to the base, for the accelerometer.
+  sketch post_plan on xy(floor_t - 0.5 mm) { posts = repeat(circle(d: 8 mm), at: node_holes) }
+  posts = extrude(post_plan, board_z - floor_t + 0.5 mm)
+  // Plain rests under the antenna end, with no metal in them.
+  sketch rest_plan on xy(floor_t - 0.5 mm) { rests = repeat(circle(d: 5 mm), at: node_rests) }
+  rests = extrude(rest_plan, board_z - floor_t + 0.5 mm)
+  // Short posts for the bridge that holds the battery down.
+  sketch bridge_post_plan on xy(floor_t - 0.5 mm) { posts = repeat(circle(d: 7.5 mm), at: bridge_holes) }
+  bridge_posts = extrude(bridge_post_plan, bridge_z - floor_t + 0.5 mm)
+
+  // Low fence keeps the battery from sliding. The gap lets its cable out.
+  sketch fence_plan on xy(floor_t - 0.5 mm) {
+    fence_out = rect(34.5 mm, 48 mm, center: [batt_x, 0], corner: 2 mm)
+    fence_in = rect(31.5 mm, 45 mm, center: [batt_x, 0], corner: 1 mm)
+    cable_gap = rect(16 mm, 6 mm, center: [batt_x + 6 mm, 24 mm])
+    fence = fence_out - fence_in - cable_gap
+  }
+  fence = extrude(fence_plan, 5.5 mm)
+
+  // Blind holes for M3 heat-set inserts, all clear of the sealed space.
+  lid_inserts = hole(rim.top, at: [ends[0], ends[1], ends[2], ends[3], mids[0], mids[1]], d: insert_d, depth: 8 mm)
+  node_inserts = hole(posts.top, at: node_holes, d: insert_d, depth: 6.5 mm)
+  bridge_inserts = hole(bridge_posts.top, at: bridge_holes, d: insert_d, depth: 6.5 mm)
+
+  // The magnet's neck sits in the lower hole. An M4 screw from above clamps it.
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  neck_holes = hole(underside, at: magnets, d: neck_d + 0.5 mm, depth: neck_seat)
+  magnet_screws = hole(feet.top, at: magnets, d: 4.5 mm)
+
+  // Tie-wrap slots, outside the sealed space, for straps up to 4.8 mm wide.
+  sketch strap_plan on xy {
+    left_slots = repeat(slot(from: [-2.7 mm, 0], to: [2.7 mm, 0], width: 3 mm), at: [[-end_x - 4 mm, 14.8 mm], [-end_x - 4 mm, -14.8 mm]])
+    right_slots = repeat(slot(from: [0, -2.7 mm], to: [0, 2.7 mm], width: 3 mm), at: [[end_x + 11 mm, 10 mm], [end_x + 11 mm, -10 mm]])
+  }
+  straps = cut(strap_plan)
+
+  // One opening for the USB-C plug and the switch, closed by the soft plug.
+  sketch port_plan on xz(cav_y / 2 + wall_t) { port = rect(27 mm, 9 mm, center: [board_x - 1 mm, board_z + 3.4 mm], corner: 3 mm) }
+  port = cut(port_plan, depth: wall_t + 1 mm)
+
+  // Seat and hole for a stick-on vent membrane, sheltered by the rim and foot.
+  frame vent_face = place(origin: [cav_x / 2 + wall_t, 0, 15.8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch vent_seat_plan on vent_face { seat = circle(d: 12.6 mm) }
+  vent_seat = cut(vent_seat_plan, depth: 0.5 mm)
+  sketch vent_hole_plan on vent_face { bore = circle(d: 4 mm) }
+  vent_hole = cut(vent_hole_plan, depth: wall_t + 1 mm)
+
+  foot_edge = chamfer(edges(feet.top, feet.sides, convex), 1 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame gasket_seat = place(origin: [0, 0, rim_z - groove_d], z: [0, 0, 1], x: [1, 0, 0])
+  frame node_seat = place(origin: [board_x, board_y, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_seat = place(origin: [batt_x, 0, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame bridge_seat = place(origin: [batt_x, 0, bridge_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [board_x - 1 mm, -cav_y / 2 - wall_t, board_z + 3.4 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame vent_mount = place(origin: [cav_x / 2 + wall_t - 0.5 mm, 0, 15.8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lid_insert_seats = axis(lid_inserts, at: rim.top)
+  frame node_insert_seats = axis(node_inserts, at: posts.top)
+  frame bridge_insert_seats = axis(bridge_inserts, at: bridge_posts.top)
+  frame magnet_heads = axis(magnet_screws, at: feet.top)
+}

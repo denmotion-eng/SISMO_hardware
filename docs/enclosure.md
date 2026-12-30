@@ -1,6 +1,7 @@
 # Node enclosure (Phase 4, rough draft, 2026-12-30)
 
-3D model: <https://claude.ai/artifact/ThJWkeKCCh8i3RkGGPiNwW> (private to Denis)
+3D model: <https://claude.ai/artifact/ThJWkeKCCh8i3RkGGPiNwW> (private to Denis)  
+Copies of the files: [enclosure/](../enclosure/)
 
 A two-part 3D-printed case: base and screwed lid, printed gasket, one soft plug over the USB-C and
 the switch. The battery lies beside the node board, under a screwed bridge that carries the charger.

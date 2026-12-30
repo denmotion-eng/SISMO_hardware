@@ -1,0 +1,11 @@
+partdown 3
+part "M3 insert" {
+  material "360 brass"
+  color "#d6a94a"
+  bought
+  designation "M3 heat-set insert, 4.6 mm outside, 5.7 mm long"
+  // Drawn at the size of its hole. The real one melts into the plastic.
+  sketch plan on xy { ring = circle(d: 4.1 mm) - circle(d: 3 mm) }
+  sleeve = extrude(plan, 5.7 mm, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Port plug" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#e8743b"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+
+  use base = part("base.part")
+  let through = base.wall_t
+
+  // Outer flange closes on the wall. The tab at its left is for pulling.
+  sketch flange_plan on xy {
+    face = rect(33 mm, 14 mm, corner: 6 mm)
+    tab = rect(14 mm, 8 mm, center: [-16 mm, 0], corner: 3 mm)
+    outline = round(face + tab, 1.5 mm)
+  }
+  flange = extrude(flange_plan, 2.5 mm)
+
+  // Neck passes the wall with a little room all round.
+  sketch neck_plan on xy { neck = rect(26.6 mm, 8.6 mm, corner: 2.8 mm) }
+  neck = extrude(neck_plan, through + 1.2 mm, down: true)
+
+  // Two soft ribs press 0.3 into the opening.
+  sketch rib_a_plan on xy(-0.6 mm) { rib_a = rect(27.6 mm, 9.6 mm, corner: 3.3 mm) }
+  rib_a = extrude(rib_a_plan, 0.6 mm, down: true)
+  sketch rib_b_plan on xy(-1.9 mm) { rib_b = rect(27.6 mm, 9.6 mm, corner: 3.3 mm) }
+  rib_b = extrude(rib_b_plan, 0.6 mm, down: true)
+
+  // Bead that snaps behind the wall, so shaking should not push the plug out.
+  sketch bead_plan on xy(-through - 0.1 mm) { bead = rect(28 mm, 10 mm, corner: 3.5 mm) }
+  bead = extrude(bead_plan, 1 mm, down: true)
+
+  // Hollow leaves room for the switch lever and lets the neck flex.
+  sketch hollow_plan on xy(-0.5 mm) { hollow = rect(23 mm, 5.4 mm, corner: 1.6 mm) }
+  hollow = cut(hollow_plan, depth: through + 0.8 mm)
+
+  soft_face = fillet(edges(flange.top, flange.sides), 1 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.top, at: [0, 0])
+}

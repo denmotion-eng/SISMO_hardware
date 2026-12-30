@@ -1,0 +1,33 @@
+partdown 3
+part "Battery bridge" {
+  material "ASA"
+  color "#8fa3b5"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  param plate_t = 2 mm in 2..3 mm "Plate thickness"
+  param post_h = 2.5 mm in 2..5 mm "Charger post height"
+
+  // Plate covers the whole battery, so nothing sharp above can reach it.
+  sketch plan on xy {
+    cover = rect(33 mm, 47 mm, corner: 2 mm)
+    ear_front = slot(from: [0, -20 mm], to: [0, -26.5 mm], width: 7.4 mm)
+    ear_back = slot(from: [-9 mm, 20 mm], to: [-9 mm, 26.5 mm], width: 7.4 mm)
+    outline = cover + ear_front + ear_back
+  }
+  plate = extrude(plan, plate_t)
+
+  // Posts under the charger board's own four holes, 27.9 x 33.0 apart.
+  sketch post_plan on plate.top { posts = repeat(circle(d: 6 mm), at: grid(center: [0, 0], count: [2, 2], step: [27.9 mm, 33 mm])) }
+  posts = extrude(post_plan, post_h)
+
+  // why: blind holes, so a charger screw can't reach the battery below.
+  pilots = hole(posts.top, at: grid(center: [0, 0], count: [2, 2], step: [27.9 mm, 33 mm]), d: 2.1 mm, depth: 3.6 mm)
+
+  ear_holes = hole(plate.top, at: [[0, -26.5 mm], [-9 mm, 26.5 mm]], d: 3.4 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame charger_seat = place(origin: [0, 0, plate_t + post_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame ears = axis(ear_holes, at: plate.top)
+}

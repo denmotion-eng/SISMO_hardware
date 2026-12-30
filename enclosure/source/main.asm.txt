@@ -1,0 +1,52 @@
+partdown 3
+assembly "SISMO node enclosure" {
+  use base = part("base.part")
+  use node = part("node_board.part")
+  // The parts soldered on the board, from KiCad.
+  use fitted = assembly("node_parts.step", without: [sismo_node_pcb], material: ["Electronic parts", 6000 kg/m3])
+  use battery = part("battery.part")
+  use foam = part("foam.part")
+  use bridge = part("bridge.part")
+  use charger = part("charger.part")
+  use gasket = part("gasket.part")
+  use lid = part("lid.part")
+  use plug = part("plug.part")
+  use vent = part("vent.part")
+  use lid_screws = part("screw.part", length: 10 mm, copies: 6)
+  use lid_inserts = part("insert.part", copies: 6)
+  use board_screws = part("screw.part", length: 6 mm, copies: 4)
+  use board_inserts = part("insert.part", copies: 4)
+  use bridge_screws = part("screw.part", length: 6 mm, copies: 2)
+  use bridge_inserts = part("insert.part", copies: 2)
+  use charger_screws = part("nylon_screw.part", copies: 4)
+  use magnets = part("magnet.part", copies: 3)
+  use magnet_screws = part("screw.part", size: 4, length: 8 mm, copies: 3)
+
+  joint node_fix = fixed(base.node_seat, node.seat, same_way: true)
+  joint fitted_fix = fixed(node.seat, fitted.world, same_way: true)
+  joint battery_fix = fixed(base.battery_seat, battery.seat, same_way: true)
+  joint foam_fix = fixed(battery.above, foam.seat, same_way: true)
+  joint bridge_fix = fixed(base.bridge_seat, bridge.seat, same_way: true)
+  joint charger_fix = fixed(bridge.charger_seat, charger.seat, same_way: true)
+  joint gasket_fix = fixed(base.gasket_seat, gasket.seat, same_way: true)
+  // Lifts off once the six screws are out.
+  joint lid_off = prismatic(base.lid_seat, lid.seat, same_way: true, limit: 0..60 mm, at: 0 mm)
+  // Pulls straight out to the front.
+  joint plug_out = prismatic(base.plug_seat, plug.seat, same_way: true, limit: 0..40 mm, at: 0 mm)
+  joint vent_fix = fixed(base.vent_mount, vent.seat, same_way: true)
+  joint lid_screw_fix = fixed(lid.heads, lid_screws.under_head, same_way: true)
+  joint lid_insert_fix = fixed(base.lid_insert_seats, lid_inserts.top, same_way: true)
+  joint board_screw_fix = fixed(node.screw_seats, board_screws.under_head, same_way: true)
+  joint board_insert_fix = fixed(base.node_insert_seats, board_inserts.top, same_way: true)
+  joint bridge_screw_fix = fixed(bridge.ears, bridge_screws.under_head, same_way: true)
+  joint bridge_insert_fix = fixed(base.bridge_insert_seats, bridge_inserts.top, same_way: true)
+  joint charger_screw_fix = fixed(charger.screws, charger_screws.under_head, same_way: true)
+  joint magnet_fix = fixed(base.magnet_heads, magnets.seat, same_way: true)
+  joint magnet_screw_fix = fixed(base.magnet_heads, magnet_screws.under_head, same_way: true)
+
+  // Soft parts are drawn unsqueezed.
+  fit seal = pinched(gasket, lid, by: 0.4 mm)
+  fit plug_grip = pinched(plug, base, by: 0.35 mm)
+  fit magnet_threads = threaded(magnet_screws, magnets)
+  // why: no collision check here. The plug's ribs overlap the port by 0.3 on purpose, round its corners too.
+}

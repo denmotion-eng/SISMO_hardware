@@ -1,0 +1,18 @@
+partdown 3
+part "Button-head screw" {
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#aeb4bb"
+  bought
+  param size: count = 3 in 3..4 "Thread size, M"
+  param length = 10 mm in 4..20 mm "Length"
+  designation "ISO 7380 M{size} x {length:mm}"
+  let d = size * 1 mm
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { head = circle(d: 1.9 * d) }
+  head = extrude(head_plan, 0.55 * d)
+  dome = fillet(edges(head.top, head.sides), 0.3 * d)
+  sketch key_plan on head.top { key = ngon(6, across: 0.64 * d) }
+  key = cut(key_plan, depth: 0.33 * d)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+{"title":"Try it","show":"world","format":"4.163","physics":8,"result":"simulated","place":"street",
+"about":"Magnet strength is assumed: 60% of a solid N35 ring, on 1 mm steel. Water, tyre and lights are only drawn.",
+"floor":{"z":"magnets.zmin - 660 mm"},
+"design":{"hollow":["base"]},
+"let":{"top":"magnets.zmin"},
+"magnets":{"magnets":{"grade":"N35","field":0.6}},"steel":["wing"],
+"joints":{"lid_off":{"sound":"plain","friction":"1 N"},"plug_out":{"sound":"plain","friction":"3 N"}},
+"camera":{"from":["-28 deg","20 deg"],"at":[0,"-15 mm","0 mm"],"span":"370 mm"},
+"grips":{"base":{"kind":"edge","at":["base.xmax - 6 mm",0,"4 mm"],"from":[1,0,0],"thumb":[0,0,1]}},
+"props":{
+"wing":{"mass":"15 kg","at":[0,0,"top"],"shapes":[
+ {"box":["900 mm","230 mm","1 mm"],"at":[0,"25 mm","-0.5 mm"],"color":"#1f5f9e","finish":"metal","material":"steel"},
+ {"box":["900 mm","1 mm","24 mm"],"at":[0,"-89.5 mm","-12.5 mm"],"color":"#1f5f9e","finish":"gloss","material":"steel"},
+ {"box":["900 mm","1 mm","200 mm"],"at":[0,"140 mm","100 mm"],"color":"#1a5088","finish":"gloss","material":"steel"},
+ {"cylinder":["16 mm","6 mm"],"at":["-150 mm","95 mm","3 mm"],"color":"#aab0b8","finish":"metal","material":"aluminum"},
+ {"cylinder":["16 mm","6 mm"],"at":["150 mm","95 mm","3 mm"],"color":"#aab0b8","finish":"metal","material":"aluminum"}]},
+"frame":{"fixed":true,"shapes":[{"box":["30 mm","180 mm","60 mm"],"at":["-430 mm","30 mm","top - 31 mm"],"color":"#22262c","material":"aluminum"},{"box":["30 mm","180 mm","60 mm"],"at":["430 mm","30 mm","top - 31 mm"],"color":"#22262c","material":"aluminum"}]},
+"tyre":{"fixed":true,"at":["30 mm","-60 mm","top - 350 mm"],"turn":["90 deg",0,0],"shapes":[
+ {"cylinder":["600 mm","190 mm"],"color":"#2b2b2d","material":"rubber","ghost":true},{"cylinder":["400 mm","196 mm"],"finish":"metal","color":"#b9bec4","material":"aluminum","ghost":true}]},
+"led":{"on":"lid","at":["base.board_x","-2 mm","4.1 mm"],"shapes":[{"cylinder":["3.4 mm","0.3 mm"],"color":"#4dff7a","finish":"glow","ghost":true},{"cylinder":["3.4 mm","0.3 mm"],"at":["6 mm",0,0],"color":"#ff4a3a","finish":"glow","ghost":true}]},
+"spray":{"opacity":0,"shapes":[
+ {"tube":[["160 mm","-150 mm","-40 mm"],["130 mm","-110 mm","90 mm"],["60 mm","-40 mm","95 mm"],["10 mm","0 mm","42 mm"]],"d":["4 mm","8 mm","13 mm","20 mm"],"flow":"1500 mm/s","finish":"gloss","color":"#b7d6e8","grain":"3 mm","ghost":true},
+ {"tube":[["-120 mm","-150 mm","-40 mm"],["-110 mm","-100 mm","80 mm"],["-70 mm","-50 mm","85 mm"],["-25 mm","-40 mm","25 mm"]],"d":["3 mm","7 mm","11 mm","17 mm"],"flow":"1500 mm/s","finish":"gloss","color":"#b7d6e8","grain":"3 mm","ghost":true}]}},
+"scenes":[
+{"title":"On the car","duration":"9 s","readouts":[{"name":"Magnet pull","pull":"base"}],"inputs":["base.xsize < 200 mm","base.ysize < 150 mm"],"expect":["design on wing","design stays upright","travel of design under 60 mm"],
+"steps":[
+{"t":"0.5 s","for":"0.09 s","carry":"wing","to":[0,0,"top + 25 mm"],"lift":0,"hand":false,"hold":"999 s","button":"Hit a pothole"},
+{"t":"0.6 s","for":"0.09 s","carry":"wing","to":[0,0,"top + 2 mm"],"lift":0,"hand":false,"hold":"999 s"},
+{"t":"0.75 s","for":"0.09 s","carry":"wing","to":[0,0,"top + 18 mm"],"lift":0,"hand":false,"hold":"999 s"},
+{"t":"0.9 s","for":"0.1 s","carry":"wing","to":[0,0,"top + 2 mm"],"lift":0,"hand":false,"hold":"999 s"},
+{"t":"3 s","for":"0.2 s","change":"spray","opacity":0.8,"button":"Splash it"},
+{"t":"4.6 s","for":"0.4 s","change":"spray","opacity":0},
+{"t":"6 s","for":"1.2 s","push":["design","base.xmax","0 mm","4 mm"],"force":["12 N",0,0],"button":"Tug it sideways"}]},
+{"title":"Open it","duration":"6 s","camera":{"at":[0,"-20 mm","25 mm"],"span":"330 mm","from":["-20 deg","32 deg"]},"inputs":["base.xsize < 200 mm","base.ysize < 150 mm"],"expect":["design on wing","joint of lid_off over 50 mm"],
+"steps":[{"t":"0.5 s","for":"0.8 s","drive":"plug_out","to":"30 mm","hand":false,"hold":"999 s","button":"Pull the plug"},
+{"t":"2.5 s","for":"1.2 s","drive":"lid_off","to":"58 mm","hand":false,"hold":"999 s","button":"Lift the lid"}]}
+]}

@@ -1,0 +1,18 @@
+partdown 3
+part "Rubber pot magnet" {
+  color "#3a3f45"
+  mass 13 g
+  bought
+  designation "Rubber-coated pot magnet, 22 mm, M4 socket (supermagnete TCNG-22 or similar)"
+  use base = part("base.part")
+  // The neck's top is at the origin. The rubber body hangs below the foot.
+  // rough: neck diameter and thread depth aren't confirmed.
+  sketch neck_plan on xy { neck = circle(d: base.neck_d) }
+  neck = extrude(neck_plan, 5.5 mm, down: true)
+  sketch body_plan on xy(-5.5 mm) { body = circle(d: 22 mm) }
+  body = extrude(body_plan, 6 mm, down: true)
+  soft = fillet(edges(body.sides, body.end), 0.8 mm)
+  thread_hole = hole(neck.top, at: [0, 0], thread: "M4", depth: 6 mm)
+  color neck "#d3d6da"
+  frame seat = place(origin: [0, 0, base.foot_t - base.neck_seat], z: [0, 0, 1], x: [1, 0, 0])
+}

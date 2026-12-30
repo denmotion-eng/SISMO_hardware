@@ -1,0 +1,22 @@
+partdown 3
+part "Charger board" {
+  color "#3f6fae"
+  mass 11 g
+  bought
+  designation "Adafruit 4755 (BQ24074), 38.1 x 33.0 mm"
+  sketch plan on xy { outline = rect(33 mm, 38.1 mm, corner: 2.5 mm) }
+  board = extrude(plan, 1.6 mm)
+  mounts = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [27.9 mm, 33 mm]), d: 2.5 mm)
+  // rough: place and size of the jack, USB and battery connector. The 12.6 total height is a shop's figure.
+  sketch jack_plan on board.top { jack = rect(9 mm, 14 mm, center: [-4 mm, -10 mm]) }
+  jack = extrude(jack_plan, 11 mm)
+  sketch parts_plan on board.top {
+    usb = rect(8 mm, 7.4 mm, center: [6 mm, -15.3 mm])
+    jst = rect(8 mm, 6 mm, center: [0, 15 mm])
+  }
+  small_parts = extrude(parts_plan, 5 mm)
+  color jack "#4a4f57"
+  color small_parts "#d5d8dc"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(mounts, at: board.top)
+}

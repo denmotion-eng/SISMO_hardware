@@ -1,0 +1,57 @@
+partdown 3
+part "Lid" {
+  material "ASA"
+  color "#e6e9ec"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+
+  use base = part("base.part")
+  param lid_t = 5 mm in 3..6 mm "Lid thickness"
+  let end_x = base.cav_x / 2 + 8.5 mm
+  let mid_x = 6 mm
+  let mid_y = base.cav_y / 2 + 8.5 mm
+  let ends = [[-end_x, 26 mm], [-end_x, -26 mm], [end_x, 16 mm], [end_x, -16 mm]]
+  let mids = [[mid_x, mid_y], [mid_x, -mid_y]]
+
+  // Same outline as the base's rim and columns.
+  sketch plan on xy {
+    box = rect(base.cav_x + 2 * base.rim_w, base.cav_y + 2 * base.rim_w, corner: 6 mm + base.rim_w)
+    end_columns = repeat(circle(r: 7 mm), at: ends)
+    end_webs = repeat(rect(14 mm, 14 mm), at: [[7 mm - end_x, 26 mm], [7 mm - end_x, -26 mm], [end_x - 7 mm, 16 mm], [end_x - 7 mm, -16 mm]])
+    mid_columns = repeat(circle(r: 6 mm), at: mids)
+    mid_webs = rect(12 mm, 2 * mid_y, center: [mid_x, 0])
+    outline = round(box + end_columns + end_webs + mid_columns + mid_webs, 2 mm)
+  }
+  plate = extrude(plan, lid_t)
+
+  // A ring inside the opening places the lid and stiffens it between screws.
+  sketch ring_plan on plate.bottom {
+    ring_out = rect(base.cav_x - 0.8 mm, base.cav_y - 0.8 mm, corner: 5.6 mm)
+    ring_in = rect(base.cav_x - 5 mm, base.cav_y - 5 mm, corner: 3.5 mm)
+    ring = ring_out - ring_in
+  }
+  ring = extrude(ring_plan, 3 mm)
+
+  soft_top = fillet(edges(plate.top, plate.sides), 1.2 mm)
+
+  // Screw heads sit fully sunk. All six lie outside the gasket.
+  screws_through = hole(plate.top, at: [ends[0], ends[1], ends[2], ends[3], mids[0], mids[1]], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: lid_t - 2.2 mm)
+
+  // Three thin spots from below, one per light, far enough apart to tell them from each other.
+  // Bluetooth back left, recording back right, status in the middle of the board.
+  sketch window_plan on xy { window = repeat(circle(d: 6 mm), at: [[-35 mm, 23 mm], [-3 mm, 23 mm], [-19.5 mm, -0.6 mm]]) }
+  window = cut(window_plan, depth: lid_t - 0.8 mm, from: 0.8 mm - lid_t)
+
+  // Name, and the sensor's X direction for mounting on the car.
+  sketch name_plan on plate.top {
+    word = text("SISMO", height: 9 mm, font: bold, at: [20 mm, 2 mm], align: center)
+    shaft_x = rect(1.4 mm, 10 mm, center: [15 mm, -17 mm])
+    head_x = polygon([[12.6 mm, -12.2 mm], [17.4 mm, -12.2 mm], [15 mm, -6 mm]])
+    letter_x = text("X", height: 5 mm, font: bold, at: [22 mm, -16 mm], align: center)
+  }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame heads = axis(screws_through, at: screws_through[0].counterbore_floor)
+}
