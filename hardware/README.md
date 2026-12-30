@@ -11,6 +11,10 @@ The board file is `sismo_node/sismo_node.kicad_pcb`: 40 x 54 mm, 4 layers (signa
 signals), all surface-mount parts on top. `tools/place_board.py` made its first placement. Do not run
 it again once the board has been edited or routed: it starts from nothing.
 
+Routing: `tools/route_board.py` drew the critical tracks (USB, power, crystal, decoupling, ground and 3.0 V
+vias); these are locked in KiCad. An autorouter drew the other signals, and ground stitching vias were added last.
+The board file is now the reference, not the scripts. Bottom signals stay over the 3.0 V plane, top ones over ground.
+
 Placement rules:
 
 - Decoupling capacitors: both pads close to the IC, supply pad at the supply pin and ground pad at the

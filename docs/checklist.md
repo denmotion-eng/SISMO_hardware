@@ -39,8 +39,8 @@ Last update: 2026-12-30
 
 ## During the board layout (Phase 5)
 
-- [ ] Review the part placement: [placement_v0.2.pdf](placement_v0.2.pdf)
-- [ ] Review the routed board
+- [x] Review the part placement: [placement_v0.2.pdf](placement_v0.2.pdf) (approved 2026-12-30)
+- [ ] Review the routed board: [routing_v0.3.pdf](routing_v0.3.pdf)
 - [ ] When a slide switch arrives, check with a multimeter which side is ON (pins 1 and 2 joined),
       so the case can be marked correctly
 
