@@ -171,6 +171,7 @@ means a small overlay change; pins may still move for easier routing.
 | D10 | Parts list approved; easy-to-solder packages; 0402 resistors and capacitors where possible | Denis | Decided 2026-12-29 |
 | D11 | Flash: standard SPI, not quad | Denis | Decided 2026-12-29 |
 | D12 | Flash chip: W25Q512JVEIQ, 64 MB, WSON-8 | Denis | Decided 2026-12-29 |
+| D13 | Magnets: 3 rubber-coated pot magnets, 22 x 6 mm, M4 screw socket, plus the tie wrap | Denis | Decided 2026-12-30; pull test to do |
 | D7 | One USB-C, on the node board, wired as in section 5, with power selector JP1 | Denis | Decided 2026-12-29 |
 | D8 | KiCad 10 | Claude proposes | In use |
 | D9 | Enclosure: IP67 target, screwed lid, printed TPU gasket | Denis | Decided 2026-12-29 |
