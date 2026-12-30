@@ -22,10 +22,10 @@ Millimetres, seen from above, origin at the front left corner; the USB-C edge is
 | USB-C | centre x = 13, face flush with the front edge |
 | Slide switch | body centre x = 26.5, pin row 2.5 behind the front edge |
 | Radio module | centre x = 20, antenna end on the back edge |
-| ADXL313 | centre (7.2, 33), beside the hole at (3.5, 40); +X points to the back edge, +Y to the left |
+| ADXL313 | centre (7.2, 32.5), beside the hole at (3.5, 40); +X points to the back edge, +Y to the left |
 | Tallest part above the board | 12 |
 | Leads below the board | 3 |
-| LED window in the lid | 20 x 7, centre (20, 24) |
+| Light windows in the lid, 6 diameter | Bluetooth (4, 49), recording (36, 49), status (19.5, 25.4) |
 
 ## Guesses to replace with measurements
 

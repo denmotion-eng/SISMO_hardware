@@ -11,6 +11,12 @@ The board file is `sismo_node/sismo_node.kicad_pcb`: 40 x 54 mm, 4 layers (signa
 signals), all surface-mount parts on top. `tools/place_board.py` made its first placement. Do not run
 it again once the board has been edited or routed: it starts from nothing.
 
+Placement rules:
+
+- Decoupling capacitors: both pads close to the IC, supply pad at the supply pin and ground pad at the
+  ground pin. `tools/check_decoupling.py` measures it.
+- The three lights are far apart, so it is clear which one is on.
+
 Layout notes for the NORA-B106 footprint: the antenna end goes on the board edge, the keep-out must
 be extended along that whole edge, and its end pads are 0.35 mm from the edge by design, so the
 copper-to-edge rule has to allow that.
@@ -23,6 +29,7 @@ Firmware changes needed for this board, so far:
 - LFXO: internal load capacitance 9 pF (the DK uses 7).
 - Console UART: no RTS/CTS.
 - Flash: W25Q512JV, single SPI, 4-byte addressing.
+- The three LEDs and the user button: the firmware does not use them yet (checked at commit 784a262).
 - VDDH tied to VDD: normal voltage mode, 3.0 V.
 
 Drawing rules for every sheet:
