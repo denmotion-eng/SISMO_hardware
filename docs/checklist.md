@@ -35,7 +35,14 @@ Last update: 2026-12-30
       Sideways it should hold at least 0.8 kg (node about 210 g); if not, tell Claude
 - [ ] Measure the real battery, with its cable, and the total height of the Adafruit board with its connectors
 - [ ] Measure one magnet: neck diameter and thread depth
-- [ ] Review the rough enclosure: [enclosure.md](enclosure.md)
+- [x] Review the rough enclosure: [enclosure.md](enclosure.md) (approved 2026-12-30)
+
+## During the board layout (Phase 5)
+
+- [ ] Review the part placement: [placement_v0.1.pdf](placement_v0.1.pdf)
+- [ ] Review the routed board
+- [ ] When a slide switch arrives, check with a multimeter which side is ON (pins 1 and 2 joined),
+      so the case can be marked correctly
 
 ## To buy or test before assembly
 

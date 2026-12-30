@@ -7,6 +7,10 @@ sheet has been edited in KiCad, do not run its script again.
 `sismo.kicad_sym` and `sismo.pretty` hold our own parts. They are generated: edit
 `tools/make_library.py`, not the files, and check `docs/pin_tables.md` against the datasheets.
 
+The board file is `sismo_node/sismo_node.kicad_pcb`: 40 x 54 mm, 4 layers (signals, GND, power,
+signals), all surface-mount parts on top. `tools/place_board.py` made its first placement. Do not run
+it again once the board has been edited or routed: it starts from nothing.
+
 Layout notes for the NORA-B106 footprint: the antenna end goes on the board edge, the keep-out must
 be extended along that whole edge, and its end pads are 0.35 mm from the edge by design, so the
 copper-to-edge rule has to allow that.
