@@ -1,0 +1,42 @@
+partdown 3
+part "Node board dummy" {
+  material "PETG"
+  color "#2f7d5b"
+  made by print(walls: 3, infill: 100)
+
+  // A printed stand-in for the node board v0.3, for fit tests only. Sizes come from the KiCad model.
+  // Left out: the small parts, and the solder pins that reach 1.4 below the real board.
+  sketch plan on xy { outline = rect(40 mm, 54 mm, corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  mounts = hole(board.top, at: [[-16.5 mm, -23.5 mm], [16.5 mm, -23.5 mm], [-16.5 mm, 13 mm], [16.5 mm, 13 mm]], d: 3.4 mm)
+
+  sketch radio_plan on board.top { radio = rect(10.4 mm, 14.3 mm, center: [0, 19.85 mm]) }
+  radio = extrude(radio_plan, 2 mm)
+  sketch button_plan on board.top {
+    reset = rect(4.6 mm, 2.8 mm, center: [4 mm, -8.7 mm])
+    user = rect(4.6 mm, 2.8 mm, center: [-11 mm, -8.7 mm])
+  }
+  buttons = extrude(button_plan, 1.9 mm)
+  sketch usb_plan on xy { usb = rect(8.9 mm, 7.3 mm, center: [-7 mm, -23.35 mm]) }
+  usb = extrude(usb_plan, 4.9 mm)
+  sketch jst_plan on board.top { jst = rect(5 mm, 8.2 mm, center: [16.7 mm, -12.5 mm]) }
+  jst = extrude(jst_plan, 4.2 mm)
+  sketch swd_plan on board.top { swd = rect(5.5 mm, 6.4 mm, center: [8.5 mm, -3 mm]) }
+  swd = extrude(swd_plan, 4.4 mm)
+  // Pin headers as solid blocks: wide foot, then a thinner block as tall as the pins.
+  sketch header_plan on board.top {
+    jp1 = rect(2.5 mm, 7.6 mm, center: [10.1 mm, -13.54 mm])
+    j4 = rect(2.5 mm, 10.1 mm, center: [17 mm, -0.81 mm])
+  }
+  headers = extrude(header_plan, 8.5 mm)
+  sketch switch_plan on xy { switch = rect(8.6 mm, 4.4 mm, center: [6.5 mm, -24.5 mm]) }
+  switch = extrude(switch_plan, 6.3 mm)
+  // Switch lever, with a 45 degree slope under it so that it prints without supports.
+  sketch lever_plan on yz(4.5 mm) {
+    lever = polygon([[-26 mm, 0], [-27 mm, 0], [-30.2 mm, 3.2 mm], [-30.7 mm, 3.2 mm], [-30.7 mm, 5.2 mm], [-26 mm, 5.2 mm]])
+  }
+  lever = extrude(lever_plan, 2 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(board.bottom, at: [0, 0])
+}
