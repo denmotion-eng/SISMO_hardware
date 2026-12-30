@@ -1,6 +1,6 @@
 # Node enclosure (rough draft)
 
-> **Draft: do not print for use yet.** The magnet neck, the battery with its cable and the charger board height
+> **Draft: do not print for use yet.** The magnet neck and the battery with its cable
 > are still guesses. IP67 is a goal, not proven. Have someone qualified check the case before it is used on a car.
 
 | Path | What it is |

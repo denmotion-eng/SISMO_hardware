@@ -33,7 +33,8 @@ Last update: 2026-12-30
       (supermagnete TCNG-22 or the same)
 - [ ] Buy 1 first and test it on the chosen spot: pull it straight off and sideways with a luggage scale.
       Sideways it should hold at least 0.8 kg (node about 210 g); if not, tell Claude
-- [ ] Measure the real battery, with its cable, and the total height of the Adafruit board with its connectors
+- [x] Measure the total height of the Adafruit board with its connectors (12.75 mm, 2026-12-30)
+- [ ] Measure the real battery, with its cable
 - [ ] Measure one magnet: neck diameter and thread depth
 - [x] Review the rough enclosure: [enclosure.md](enclosure.md) (approved 2026-12-30)
 

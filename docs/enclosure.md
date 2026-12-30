@@ -39,7 +39,8 @@ Nothing collides. Smallest gaps, calculated from the models, in mm:
 | Charger cable connector and bridge / charger board | 5.0 / 5.3 |
 | Switch leads and the board's post | 1.7 |
 | Switch lever and closed plug | 0.9 |
-| Charger board (12.6 high, a guess) and lid | 1.6 |
+| Charger board (12.75 high, measured) and lid | 1.45 |
+| Charger jack and the front bridge screw | 2.8 |
 
 With the plug out, the lever's tip is 3.8 mm inside the outer face, and the USB-C mouth 7.5 mm inside.
 
@@ -47,7 +48,7 @@ With the plug out, the lever's tip is 3.8 mm inside the outer face, and the USB-
 
 - Magnet neck: diameter (8 mm guessed) and thread depth
 - Battery with its cable
-- Charger board height: 12.6 mm used, which leaves 1.6 mm under the lid
+- Charger jack and connector positions: from photos, to about 0.5 mm (the jack sticks out about 4 mm)
 
 ## Open points for the final case (Phase 7)
 
