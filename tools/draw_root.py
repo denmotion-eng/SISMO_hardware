@@ -51,6 +51,6 @@ for n, pts in ends.items():
 with open("hardware/sismo_node/sismo_node.kicad_sch", "w") as f:
     f.write(f'''(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT}") (paper "A4")
-(title_block (title "SISMO wheel sensor node") (date "2026-12-29") (rev "0.5") (comment 1 "Overview"))
+(title_block (title "SISMO wheel sensor node") (date "2026-12-30") (rev "0.6") (comment 1 "Overview"))
 (lib_symbols)
 ''' + "\n".join(out) + '\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n')

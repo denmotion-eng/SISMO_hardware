@@ -19,7 +19,7 @@ Last update: 2026-12-29
 - [x] Review the processor sheet (v0.3 approved 2026-12-29)
 - [x] Review the flash sheet (v0.1 approved 2026-12-29)
 - [x] Review the sensors sheet (v0.1 approved 2026-12-29)
-- [ ] Review the debug sheet: [debug_v0.1.pdf](schematic/debug_v0.1.pdf)
+- [ ] Review the debug sheet: [debug_v0.2.pdf](schematic/debug_v0.2.pdf)
 - [ ] Have a 10-pin 1.27 mm flat cable (dev kit "Debug out" to the node) and a 3.3 V USB to serial adapter
 - [ ] Spot-check about ten NORA-B106 pins against the u-blox datasheet, Table 6
 
