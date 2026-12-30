@@ -29,7 +29,10 @@ Last update: 2026-12-30
 - [ ] Check with a magnet that the spot is steel
 - [ ] Send a photo and the free space there (length x width x height)
 - [ ] Check there is something nearby to pass a tie wrap around
-- [ ] Choose the magnets: type, size, how many
+- [ ] Magnets, recommended: 3 rubber-coated neodymium pot magnets, 22 mm x 6 mm, M4 screw socket
+      (supermagnete TCNG-22 or the same). Confirm, or name others
+- [ ] Buy 1 first and test it on the chosen spot: pull it straight off and sideways with a luggage scale.
+      Sideways it should hold at least 0.5 kg; if not, tell Claude
 - [ ] Measure the real battery, with its cable, and the Adafruit board with its connectors
 
 ## To buy or test before assembly
